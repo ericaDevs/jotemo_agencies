@@ -22,7 +22,6 @@ class Tenant(models.Model):
     unit_number = models.CharField(max_length=50, blank=True)
     rent_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     lease_start = models.DateField(null=True, blank=True)
-    lease_end = models.DateField(null=True, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Active')
     created_at = models.DateTimeField(auto_now_add=True)
 

@@ -66,10 +66,28 @@
               </span>
             </td>
             <td class="px-gutter-lg py-gutter-md">
-              <form method="post" action="{% url 'delete_tenant' tenant.id %}" onsubmit="return confirm('Delete tenant {{ tenant.full_name }}?');">
-                {% csrf_token %}
-                <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
-              </form>
+              <div class="flex items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  onclick="openEditTenantModal(this)"
+                  data-id="{{ tenant.id }}"
+                  data-full-name="{{ tenant.full_name }}"
+                  data-phone="{{ tenant.phone }}"
+                  data-email="{{ tenant.email }}"
+                  data-property="{{ tenant.property_id|default:'' }}"
+                  data-unit-number="{{ tenant.unit_number }}"
+                  data-rent-amount="{{ tenant.rent_amount|floatformat:2 }}"
+                  data-lease-start="{{ tenant.lease_start|date:'Y-m-d' }}"
+                  data-status="{{ tenant.status }}"
+                  class="font-label text-label-sm font-bold text-forest-green hover:underline"
+                >
+                  Edit
+                </button>
+                <form method="post" action="{% url 'delete_tenant' tenant.id %}" onsubmit="return confirm('Delete tenant {{ tenant.full_name|escapejs }}?');">
+                  {% csrf_token %}
+                  <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
+                </form>
+              </div>
             </td>
           </tr>
         {% empty %}
@@ -137,16 +155,12 @@
           <input type="date" name="lease_start" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
         </label>
         <label class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm font-bold text-light-on-surface">Lease End</span>
-          <input type="date" name="lease_end" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Status</span>
+          <select name="status" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+            {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
         </label>
       </div>
-      <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm font-bold text-light-on-surface">Status</span>
-        <select name="status" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
-          {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
-        </select>
-      </label>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('add-tenant-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
         <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
@@ -158,9 +172,97 @@
   </div>
 </div>
 
+<!-- Centered Edit Tenant Modal -->
+<div id="edit-tenant-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-gutter-md" onclick="if(event.target===this) closeModal('edit-tenant-modal')">
+  <div class="w-full max-w-lg bg-light-surface border border-light-outline-variant rounded-md shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+    <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-md border-b-4 border-deep-crimson flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-headline-sm text-on-forest-green">Edit Tenant</h2>
+        <p class="font-body text-body-md text-light-primary-container">Update tenant details and lease information.</p>
+      </div>
+      <button type="button" onclick="closeModal('edit-tenant-modal')" aria-label="Close modal" class="w-9 h-9 rounded hover:bg-on-forest-green/10 flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="edit-tenant-form" method="post" action="" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+      {% csrf_token %}
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Full Name *</span>
+        <input type="text" id="edit-tenant-full-name" name="full_name" required class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Phone *</span>
+          <input type="text" id="edit-tenant-phone" name="phone" required class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Email</span>
+          <input type="email" id="edit-tenant-email" name="email" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Property</span>
+        <select id="edit-tenant-property" name="property" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          <option value="">— Select Property —</option>
+          {% for prop in properties %}
+            <option value="{{ prop.id }}">{{ prop.title }} ({{ prop.location }})</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Unit</span>
+          <input type="text" id="edit-tenant-unit" name="unit_number" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Rent (KES)</span>
+          <input type="number" id="edit-tenant-rent" name="rent_amount" min="0" step="0.01" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Lease Start</span>
+          <input type="date" id="edit-tenant-lease-start" name="lease_start" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Status</span>
+          <select id="edit-tenant-status" name="status" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+            {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" onclick="closeModal('edit-tenant-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
+        <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+          <span>Update Tenant</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
   function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
   function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal('add-tenant-modal'); });
+  function openEditTenantModal(btn) {
+    const form = document.getElementById('edit-tenant-form');
+    form.action = `/dashboard/admin/tenants/${btn.dataset.id}/edit/`;
+    document.getElementById('edit-tenant-full-name').value = btn.dataset.fullName;
+    document.getElementById('edit-tenant-phone').value = btn.dataset.phone;
+    document.getElementById('edit-tenant-email').value = btn.dataset.email;
+    document.getElementById('edit-tenant-property').value = btn.dataset.property;
+    document.getElementById('edit-tenant-unit').value = btn.dataset.unitNumber;
+    document.getElementById('edit-tenant-rent').value = btn.dataset.rentAmount;
+    document.getElementById('edit-tenant-lease-start').value = btn.dataset.leaseStart;
+    document.getElementById('edit-tenant-status').value = btn.dataset.status;
+    openModal('edit-tenant-modal');
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal('add-tenant-modal');
+      closeModal('edit-tenant-modal');
+    }
+  });
 </script>
 {% endblock %}

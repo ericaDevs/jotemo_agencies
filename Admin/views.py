@@ -283,7 +283,6 @@ def manage_tenants(request):
         unit_number = request.POST.get('unit_number', '').strip()
         rent_raw = request.POST.get('rent_amount', '0').strip()
         lease_start = request.POST.get('lease_start') or None
-        lease_end = request.POST.get('lease_end') or None
         status = request.POST.get('status', 'Active')
 
         try:
@@ -303,7 +302,6 @@ def manage_tenants(request):
                 unit_number=unit_number,
                 rent_amount=rent_amount,
                 lease_start=lease_start,
-                lease_end=lease_end,
                 status=status,
             )
             messages.success(request, f'Tenant "{full_name}" added successfully.')
@@ -322,6 +320,44 @@ def manage_tenants(request):
         'total_rent': total_rent,
         'status_choices': Tenant.STATUS_CHOICES,
     })
+
+
+@login_required(login_url='login')
+def edit_tenant(request, tenant_id):
+    if not is_admin_user(request.user):
+        messages.error(request, 'Admin access is required.')
+        return redirect('agent_dashboard')
+
+    tenant = get_object_or_404(Tenant, pk=tenant_id)
+    if request.method == 'POST':
+        full_name = request.POST.get('full_name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        email = request.POST.get('email', '').strip()
+        property_id = request.POST.get('property') or None
+        unit_number = request.POST.get('unit_number', '').strip()
+        rent_raw = request.POST.get('rent_amount', str(tenant.rent_amount)).strip()
+        lease_start = request.POST.get('lease_start') or None
+        status = request.POST.get('status', tenant.status)
+
+        try:
+            rent_amount = Decimal(rent_raw)
+        except InvalidOperation:
+            rent_amount = tenant.rent_amount
+
+        if not full_name or not phone:
+            messages.error(request, 'Tenant full name and phone number are required.')
+        else:
+            tenant.full_name = full_name
+            tenant.phone = phone
+            tenant.email = email
+            tenant.property = Property.objects.filter(pk=property_id).first() if property_id else None
+            tenant.unit_number = unit_number
+            tenant.rent_amount = rent_amount
+            tenant.lease_start = lease_start
+            tenant.status = status
+            tenant.save()
+            messages.success(request, f'Tenant "{full_name}" updated successfully.')
+    return redirect('manage_tenants')
 
 
 @login_required(login_url='login')

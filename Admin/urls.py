@@ -10,6 +10,7 @@ urlpatterns = [
     path('properties/<int:property_id>/edit/', views.edit_property, name='edit_property'),
     path('properties/<int:property_id>/delete/', views.delete_property, name='delete_property'),
     path('tenants/', views.manage_tenants, name='manage_tenants'),
+    path('tenants/<int:tenant_id>/edit/', views.edit_tenant, name='edit_tenant'),
     path('tenants/<int:tenant_id>/delete/', views.delete_tenant, name='delete_tenant'),
     path('inquiries/', views.manage_inquiries, name='manage_inquiries'),
     path('inquiries/<int:inquiry_id>/status/', views.update_inquiry_status, name='update_inquiry_status'),
