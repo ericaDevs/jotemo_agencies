@@ -1,8 +1,10 @@
 from django.urls import path
 from . import views
+from Support.views import inquiries_api
 
 urlpatterns = [
     path('', views.admin_dashboard, name='admin_dashboard'),
+    path('inquiries/api/', inquiries_api, name='inquiries_api'),
     path('users/', views.manage_users, name='manage_users'),
     path('users/<int:user_id>/toggle/', views.toggle_user_active, name='toggle_user_active'),
     path('users/<int:user_id>/delete/', views.delete_user, name='delete_user'),
