@@ -1,11 +1,133 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Jotemo Agencies | Naivasha Real Estate{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+  {% block extra_head %}{% endblock %}
 </head>
-<body>
-    
+<body class="{% block body_class %}bg-light-surface text-light-on-surface font-body antialiased{% endblock %}">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Jotemo Agencies Logo -->
+        <a href="{% url 'home' %}" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-10 h-10 rounded bg-forest-green flex items-center justify-center relative overflow-hidden shadow-sm">
+            <span class="material-symbols-outlined text-on-forest-green text-title-lg" aria-hidden="true">roofing</span>
+            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-deep-crimson rounded-tl"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-forest-green leading-none">Jotemo Agencies</span>
+            <span class="font-label text-label-sm text-deep-crimson uppercase tracking-wider font-bold">Naivasha Real Estate</span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation Links -->
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary Navigation">
+          <a href="{% url 'home' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'home' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Home</a>
+          <a href="{% url 'properties' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'properties' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Properties</a>
+          <a href="{% url 'about' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'about' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">About</a>
+          <a href="{% url 'contacts' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'contacts' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Contacts</a>
+        </nav>
+
+        <!-- Login CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="/admin/" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90 transition-opacity duration-150">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Login</span>
+          </a>
+          <button type="button" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-150">
+            <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md" aria-label="Mobile Navigation">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="{% url 'home' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'home' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Home</a>
+          <a href="{% url 'properties' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'properties' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Properties</a>
+          <a href="{% url 'about' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'about' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">About</a>
+          <a href="{% url 'contacts' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'contacts' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Contacts</a>
+        </div>
+      </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <!-- Multi-Column Deep Forest Green Footer -->
+    <footer class="bg-forest-green text-on-forest-green border-t-4 border-deep-crimson mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-forest-green text-title-lg" aria-hidden="true">roofing</span>
+            </div>
+            <span class="font-headline text-headline-sm text-on-forest-green">Jotemo Agencies</span>
+          </div>
+          <p class="font-body text-body-md text-light-primary-container text-pretty">
+            Naivasha's trusted partner for residential sales, land acquisition, and professional property management.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider font-bold">Navigation</h4>
+          <a href="{% url 'home' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Home</a>
+          <a href="{% url 'properties' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Properties</a>
+          <a href="{% url 'about' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">About Us</a>
+          <a href="{% url 'contacts' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Contacts</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider font-bold">Naivasha Office</h4>
+          <p class="font-body text-body-md text-light-primary-container">Kenyatta Avenue, Naivasha Town, Nakuru County</p>
+          <p class="font-body text-body-md text-light-primary-container tabular-nums">+254 712 345 678</p>
+          <p class="font-body text-body-md text-light-primary-container">info@jotemoagencies.co.ke</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider font-bold">Connect</h4>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="#facebook" class="px-gutter-md py-gutter-xs rounded bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold hover:opacity-90">Facebook</a>
+            <a href="#instagram" class="px-gutter-md py-gutter-xs rounded bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold hover:opacity-90">Instagram</a>
+            <a href="#whatsapp" class="px-gutter-md py-gutter-xs rounded bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold hover:opacity-90">WhatsApp</a>
+          </div>
+          <p class="font-label text-label-sm text-light-primary-container pt-gutter-sm">
+            Mon – Sat: 8:00 AM – 5:30 PM EAT
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-light-primary-container/20 py-gutter-md px-gutter-md text-center">
+        <p class="font-label text-label-sm text-light-primary-container">
+          © 2026 Jotemo Agencies Ltd. Licensed Estate Agents, Naivasha, Kenya.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (toggle && menu && icon) {
+        toggle.addEventListener('click', function () {
+          const isHidden = menu.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isHidden));
+          icon.textContent = isHidden ? 'menu' : 'close';
+        });
+      }
+    })();
+  </script>
+  {% block extra_scripts %}{% endblock %}
 </body>
 </html>
