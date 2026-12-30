@@ -1,468 +1,284 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Properties — Jotemo Agencies | Naivasha Real Estate</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'forest-green': '#14532D',
-        'on-forest-green': '#FFFFFF',
-        'deep-crimson': '#8B0000',
-        'on-deep-crimson': '#FFFFFF',
-        'vivid-green': '#22C55E',
-        'on-vivid-green': '#002109',
-        'bright-red': '#DC2626',
-        'on-bright-red': '#FFFFFF',
-        'pure-white': '#FFFFFF',
-        'soft-off-white': '#F8FAF9',
-        'charcoal': '#1E293B',
-        'light-primary': '#14532D',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#EAF3E8',
-        'light-on-primary-container': '#00210D',
-        'light-secondary': '#8B0000',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEDEA',
-        'light-on-secondary-container': '#410000',
-        'light-surface': '#FFFFFF',
-        'light-surface-dim': '#F8FAF9',
-        'light-surface-container-low': '#F8FAF9',
-        'light-surface-container': '#EAF3E8',
-        'light-surface-container-high': '#DCE5DA',
-        'light-on-surface': '#1E293B',
-        'light-on-surface-variant': '#545F73',
-        'light-outline': '#8691A7',
-        'light-outline-variant': '#DCE5DA',
-        'light-success': '#22C55E',
-        'light-on-success': '#002109',
-        'light-success-container': '#C5FFC9',
-        'light-on-success-container': '#003915',
-        'light-error': '#DC2626',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#410002',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Fanwood Text"', 'sans-serif'],
-        'headline': ['"Fanwood Text"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '0.4px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.3px', fontWeight: '400' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+{% extends 'layout.html' %}
+{% load static %}
 
-    <!-- Sticky Top Navigation Bar (Shared Shell) -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant shadow-sm">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
-          <div class="w-10 h-10 rounded bg-forest-green flex items-center justify-center relative overflow-hidden shadow-sm">
-            <span class="material-symbols-outlined text-on-forest-green text-title-lg" aria-hidden="true">roofing</span>
-            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-deep-crimson rounded-tl"></span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline text-headline-sm text-forest-green leading-none" data-design-text-token="headline-sm">Jotemo Agencies</span>
-            <span class="font-label text-label-sm text-deep-crimson uppercase tracking-wider" data-design-text-token="label-sm">Naivasha Real Estate</span>
-          </div>
-        </a>
+{% block title %}Properties — Jotemo Agencies | Naivasha Real Estate{% endblock %}
 
-        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary Navigation">
-          <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-forest-green py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
-          <a href="../properties/Properties.html" class="font-label text-label-lg text-forest-green border-b-2 border-deep-crimson py-gutter-xs" data-design-text-token="label-lg">Properties</a>
-          <a href="../about/About.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-forest-green py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
-          <a href="../contacts/Contacts.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-forest-green py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Contacts</a>
-        </nav>
+{% block body_class %}bg-light-surface-dim text-light-on-surface font-body antialiased{% endblock %}
 
-        <div class="flex items-center gap-gutter-md shrink-0">
-          <a href="../login/Login.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span data-design-text-token="label-lg">Login</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Sticky Horizontal Filtering Bar -->
-    <section class="sticky top-20 z-30 bg-light-surface border-b border-light-outline-variant py-gutter-md shadow-sm">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-6 gap-gutter-sm items-center">
-        <div class="md:col-span-2 relative flex items-center">
-          <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
-          <input type="search" placeholder="Search Naivasha listings..." class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-gutter-xs text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-        </div>
-        <select aria-label="Category" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-          <option value>All Categories</option>
-          <option value="houses">Houses</option>
-          <option value="apartments">Apartments</option>
-          <option value="plots">Plots</option>
-          <option value="commercial">Commercial</option>
-        </select>
-        <select aria-label="Location" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-          <option value>All Locations</option>
-          <option value="milimani">Milimani</option>
-          <option value="lakeview">Lakeview</option>
-          <option value="kayole">Kayole</option>
-          <option value="karagita">Karagita</option>
-          <option value="kinungi">Kinungi</option>
-        </select>
-        <select aria-label="Price Range" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-          <option value>Price Range (KES)</option>
-          <option value="0-5m">Up to KES 5M</option>
-          <option value="5m-15m">KES 5M – 15M</option>
-          <option value="15m+">KES 15M+</option>
-        </select>
-        <select aria-label="Sort Order" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-          <option value="newest">Sort: Featured</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- Main Two-Column Content: Left Sidebar Filters + Right 3-Column Listing Grid -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-
-      <!-- Left Sidebar Filters -->
-      <aside class="lg:col-span-3 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
-        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-          <h1 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Filter Listings</h1>
-          <button type="button" class="font-label text-label-sm text-bright-red hover:underline" data-design-text-token="label-sm">Reset All</button>
-        </div>
-
-        <!-- Listing Status -->
-        <div class="flex flex-col gap-gutter-sm">
-          <h2 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Availability</h2>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Available</span>
-          </label>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Reserved</span>
-          </label>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Sold</span>
-          </label>
-        </div>
-
-        <!-- Budget Slider (Crimson handle accent) -->
-        <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
-          <div class="flex items-center justify-between">
-            <h2 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Max Budget</h2>
-            <span class="font-label text-label-sm text-deep-crimson tabular-nums" data-design-text-token="label-sm">KES 25M</span>
-          </div>
-          <input type="range" min="1" max="50" value="25" class="w-full accent-deep-crimson cursor-pointer">
-          <div class="flex justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
-            <span data-design-text-token="label-sm">KES 1M</span>
-            <span data-design-text-token="label-sm">KES 50M</span>
-          </div>
-        </div>
-
-        <!-- Naivasha Neighbourhoods -->
-        <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
-          <h2 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Naivasha Zones</h2>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Milimani</span>
-          </label>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Lakeview</span>
-          </label>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kayole &amp; Karagita</span>
-          </label>
-          <label class="flex items-center gap-gutter-sm cursor-pointer">
-            <input type="checkbox" class="rounded border-light-outline text-forest-green focus:ring-forest-green">
-            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kinungi &amp; Town</span>
-          </label>
-        </div>
-      </aside>
-
-      <!-- Right 3-Column Listing Grid -->
-      <section class="lg:col-span-9 flex flex-col gap-gutter-lg">
-        <div class="flex items-center justify-between">
-          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-            Showing <span class="font-title text-title-md text-forest-green tabular-nums">6</span> verified properties in Naivasha
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
-          <!-- Card 1: Available -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-            <div class="relative h-48 bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrALfU1fupEvaRHndnAEWl0jJFaC5OVyntXql8zaY0C6vO81IVUM5h6goPYZRdiN6Jz82TjrXOB6kQcamqEmN2IOTcGF8DRTPa6XcEORlHqHcSS1kruyNiD9QnZ_VG1w_wJdzA08wYn3mM1eBGC6GKsJshbypOpvMIeK4A5APqEnNGg0e51uH96HVYn4wqhjrAaqyThJPm926ajr_Z1OnOVx0p0yFqJh3fuBUCR-IH-zdKF1zCkj-erv7HaI8rYy" alt="Milimani Acacia Villa" class="w-full h-full object-cover">
-              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                <span data-design-text-token="label-sm">Available</span>
-              </span>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 14,500,000</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Milimani Acacia Villa</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Milimani, Naivasha</span>
-              </p>
-              <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm text-light-on-surface-variant">
-                <span data-design-text-token="label-sm">4 Beds</span>
-                <span data-design-text-token="label-sm">3 Baths</span>
-                <span data-design-text-token="label-sm">0.5 Acre</span>
-              </div>
-              <footer class="pt-gutter-sm mt-auto">
-                <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90">
-                  <span data-design-text-token="label-lg">View Details</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Card 2: Available -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-            <div class="relative h-48 bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-XcVbB1MWhnmcQKAqd22CpMErA0on-d1AMhEG6JI5DTJ_Tms5Hm6N6oksEMCUAKm4ivFIrkHN9T1N3aPheHbneLTHzPpKj42OZb4HN1GFY_I8g6Dud_550atm1ayVbUCIZO8sZTulWfa-q5O7vdbaCk_xCK4oZNaTla2yqAdKCxxdqRWX3ZRCkBv05JiFcy67outt1XKTwqKf58P7XL1u3k-JBcu2RFbg7y-C4_V8x6nJ93yS3KL9fOtqdyk" alt="Lakeview Veranda Bungalow" class="w-full h-full object-cover">
-              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                <span data-design-text-token="label-sm">Available</span>
-              </span>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 85,000 / mo</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Lakeview Veranda Bungalow</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Lakeview, Naivasha</span>
-              </p>
-              <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm text-light-on-surface-variant">
-                <span data-design-text-token="label-sm">3 Beds</span>
-                <span data-design-text-token="label-sm">2 Baths</span>
-                <span data-design-text-token="label-sm">0.25 Acre</span>
-              </div>
-              <footer class="pt-gutter-sm mt-auto">
-                <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90">
-                  <span data-design-text-token="label-lg">View Details</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Card 3: Reserved (Maroon/Red) -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-            <div class="relative h-48 bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZnioBdRDH-_0ZxQGJHtmMPH9U34dhlAqi0EYoLoWZtl5qxEntfNJgGkzc4GOTpfsqBUgDt0Z4Ba6lFdfK9bv9YFJH3TQZ5gfD6ZbhZgN1a097wuNWmCe7_iKCxO-1UmaFyrBdpqxcEf1SxSMFUuLNFGeDIYGuhXQFyfobCnQcq21tRCg_vt4uhHJRYzuOGODCNsAl7NHqbu5BvvvmrlGpRilnz2BVzuMEjsieZCyNR7kE21DjI8ArSZAdbl4" alt="Karagita Prime Half-Acre Plot" class="w-full h-full object-cover">
-              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm">
-                <span data-design-text-token="label-sm">Reserved</span>
-              </span>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 3,800,000</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Karagita Acacia Plot</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Karagita, Naivasha</span>
-              </p>
-              <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm text-light-on-surface-variant">
-                <span data-design-text-token="label-sm">0.5 Acre</span>
-                <span data-design-text-token="label-sm">Freehold Title</span>
-              </div>
-              <footer class="pt-gutter-sm mt-auto">
-                <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-deep-crimson text-on-deep-crimson font-label text-label-lg hover:opacity-90">
-                  <span data-design-text-token="label-lg">Join Waitlist</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Card 4: Available -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-            <div class="relative h-48 bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4YSQ2zJ8T3ekdlebhm1g91XN2tFvU0MePeZ7cRec4LhFwX5312nfdCL6HC_kw-PbQCeCtgtm7uGUNgXhKpw9Mqi2wWryYTn1cBmTy7b5mwWhxPF9WrYsCsX0DmligqDeHgdBwgMMJTpgkXFBDtlkFbm49BxaDe87T4ckH4riUaBYM73p449Oc3O4YaG9jT3h0oHAT5_N--Xjc6nwvFW0qbXyaWibxDlpSh149wgQPQZ1imOaLtBZTV1wbSyRasJBP" alt="Kayole Green Apartments" class="w-full h-full object-cover">
-              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                <span data-design-text-token="label-sm">Available</span>
-              </span>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 42,000 / mo</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kayole Green Apartments</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Kayole, Naivasha</span>
-              </p>
-              <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm text-light-on-surface-variant">
-                <span data-design-text-token="label-sm">2 Beds</span>
-                <span data-design-text-token="label-sm">2 Baths</span>
-                <span data-design-text-token="label-sm">1 Parking</span>
-              </div>
-              <footer class="pt-gutter-sm mt-auto">
-                <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90">
-                  <span data-design-text-token="label-lg">View Details</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Card 5: Sold (Dark Forest Green) -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-            <div class="relative h-48 bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbqWwK3qDMC0n_LzpCQPyXIaSlBQ1gCv-2mx7UiT30i6jUKYpA3sRywfcHXZPeNRqUwVzp8I3ANtGUkuPCJwsOs3dfxxU6YujpOIXjJTNW19cJ7fouetWBHktz3jCyGC0EgsXaPi8WAx-FlNSTgiQ7Z_y3s1A3N_d2dW-RiHpwOs9hPPzOk55B3nkb27e9Ocq2moVBpFJqj9xX1QBum807c2sTRFE839IVBnqGXxV_soNSDtSoDw1vpJGg8ETR" alt="Kinungi Highland Cottage" class="w-full h-full object-cover">
-              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-forest-green text-on-forest-green font-label text-label-sm">
-                <span data-design-text-token="label-sm">Sold</span>
-              </span>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 9,200,000</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kinungi Highland Cottage</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Kinungi, Naivasha</span>
-              </p>
-              <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm text-light-on-surface-variant">
-                <span data-design-text-token="label-sm">3 Beds</span>
-                <span data-design-text-token="label-sm">2 Baths</span>
-                <span data-design-text-token="label-sm">1.0 Acre</span>
-              </div>
-              <footer class="pt-gutter-sm mt-auto">
-                <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-forest-green bg-light-surface text-forest-green font-label text-label-lg hover:bg-light-primary-container">
-                  <span data-design-text-token="label-lg">Similar Listings</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Card 6: Available Commercial -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-            <div class="relative h-48 bg-light-surface-container">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI-aUMspGRHD-wUnFtFJUNwNaNGUYVA5prnbeeiMiq-ipBlXwe1U0g_NzVJVknAmwcRUeg4z3M9BDmSSxI5-mDER6lqyqM74HALSWivoPUCkuQCQYhIxSnZF4YAxdMvhzfrtWIDIwgUvkICYwKvdnieqIbM2m1bqYNnLtO8pPXIIWo00mciS4JUtzCqm8mDcetQiGxLKm36uS3PxHq24A5ZWhRT94GeiQvvtYdu-Lg_M9p04ySllZs1apsNup2qQ" alt="Kenyatta Avenue Commercial Plaza" class="w-full h-full object-cover">
-              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                <span data-design-text-token="label-sm">Available</span>
-              </span>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 28,000,000</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kenyatta Ave Office Block</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Naivasha Town</span>
-              </p>
-              <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm text-light-on-surface-variant">
-                <span data-design-text-token="label-sm">6 Suites</span>
-                <span data-design-text-token="label-sm">4,200 sq ft</span>
-              </div>
-              <footer class="pt-gutter-sm mt-auto">
-                <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90">
-                  <span data-design-text-token="label-lg">View Details</span>
-                </button>
-              </footer>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <!-- Multi-Column Deep Forest Green Footer (Shared Shell) -->
-    <footer class="bg-forest-green text-on-forest-green border-t-4 border-deep-crimson">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
-        <div class="flex flex-col gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <div class="w-9 h-9 rounded bg-light-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-forest-green text-title-lg" aria-hidden="true">roofing</span>
-            </div>
-            <span class="font-headline text-headline-sm text-on-forest-green" data-design-text-token="headline-sm">Jotemo Agencies</span>
-          </div>
-          <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">
-            Naivasha&#39;s trusted partner for residential sales, land acquisition, and professional property management.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider" data-design-text-token="label-lg">Navigation</h4>
-          <a href="../home/Home.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">Home</a>
-          <a href="../properties/Properties.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">Properties</a>
-          <a href="../about/About.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">About Us</a>
-          <a href="../contacts/Contacts.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">Contacts</a>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider" data-design-text-token="label-lg">Naivasha Office</h4>
-          <p class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">Kenyatta Avenue, Naivasha Town, Nakuru County</p>
-          <p class="font-body text-body-md text-light-primary-container tabular-nums" data-design-text-token="body-md">+254 712 345 678</p>
-          <p class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">info@jotemoagencies.co.ke</p>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider" data-design-text-token="label-lg">Connect</h4>
-          <div class="flex items-center gap-gutter-sm">
-            <a href="#facebook" class="px-gutter-md py-gutter-xs rounded bg-deep-crimson text-on-deep-crimson font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Facebook</a>
-            <a href="#instagram" class="px-gutter-md py-gutter-xs rounded bg-deep-crimson text-on-deep-crimson font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Instagram</a>
-            <a href="#whatsapp" class="px-gutter-md py-gutter-xs rounded bg-vivid-green text-on-vivid-green font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">WhatsApp</a>
-          </div>
-          <p class="font-label text-label-sm text-light-primary-container pt-gutter-sm" data-design-text-token="label-sm">Mon – Sat: 8:00 AM – 5:30 PM EAT</p>
-        </div>
-      </div>
-      <div class="border-t border-light-primary-container/20 py-gutter-md text-center">
-        <p class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">© 2026 Jotemo Agencies Ltd. Licensed Estate Agents, Naivasha, Kenya.</p>
-      </div>
-    </footer>
+{% block content %}
+<!-- Sticky Horizontal Filtering Bar -->
+<section class="sticky top-20 z-30 bg-light-surface border-b border-light-outline-variant py-gutter-md shadow-sm">
+  <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-gutter-sm items-center">
+    <div class="sm:col-span-2 relative flex items-center">
+      <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
+      <input type="search" placeholder="Search Naivasha listings..." class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-gutter-xs text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+    </div>
+    <select aria-label="Category" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      <option value="">All Categories</option>
+      <option value="houses">Houses</option>
+      <option value="apartments">Apartments</option>
+      <option value="plots">Plots</option>
+      <option value="commercial">Commercial</option>
+    </select>
+    <select aria-label="Location" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      <option value="">All Locations</option>
+      <option value="milimani">Milimani</option>
+      <option value="lakeview">Lakeview</option>
+      <option value="kayole">Kayole</option>
+      <option value="karagita">Karagita</option>
+      <option value="kinungi">Kinungi</option>
+    </select>
+    <select aria-label="Price Range" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      <option value="">Price Range (KES)</option>
+      <option value="0-5m">Up to KES 5M</option>
+      <option value="5m-15m">KES 5M – 15M</option>
+      <option value="15m+">KES 15M+</option>
+    </select>
+    <select aria-label="Sort Order" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      <option value="newest">Sort: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+    </select>
   </div>
+</section>
 
+<!-- Main Two-Column Content: Left Sidebar Filters + Right 3-Column Listing Grid -->
+<main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
-</body></html>
+  <!-- Left Sidebar Filters -->
+  <aside class="lg:col-span-3 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+      <h1 class="font-headline text-headline-sm text-forest-green">Filter Listings</h1>
+      <button type="button" class="font-label text-label-sm font-bold text-bright-red hover:underline">Reset All</button>
+    </div>
+
+    <!-- Listing Status -->
+    <div class="flex flex-col gap-gutter-sm">
+      <h2 class="font-label text-label-lg font-bold text-light-on-surface">Availability</h2>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Available</span>
+      </label>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Reserved</span>
+      </label>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Sold</span>
+      </label>
+    </div>
+
+    <!-- Budget Slider -->
+    <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-label text-label-lg font-bold text-light-on-surface">Max Budget</h2>
+        <span class="font-label text-label-sm font-bold text-deep-crimson tabular-nums">KES 25M</span>
+      </div>
+      <input type="range" min="1" max="50" value="25" class="w-full accent-deep-crimson cursor-pointer">
+      <div class="flex justify-between font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">
+        <span>KES 1M</span>
+        <span>KES 50M</span>
+      </div>
+    </div>
+
+    <!-- Naivasha Neighbourhoods -->
+    <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+      <h2 class="font-label text-label-lg font-bold text-light-on-surface">Naivasha Zones</h2>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Milimani</span>
+      </label>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Lakeview</span>
+      </label>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" checked class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Kayole &amp; Karagita</span>
+      </label>
+      <label class="flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" class="rounded border-light-outline text-forest-green focus:ring-forest-green">
+        <span class="font-body text-body-md text-light-on-surface">Kinungi &amp; Town</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- Right 3-Column Listing Grid -->
+  <section class="lg:col-span-9 flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between">
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Showing <span class="font-title text-title-md font-bold text-forest-green tabular-nums">6</span> verified properties in Naivasha
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+      <!-- Card 1: Available -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+        <div class="relative h-48 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALfU1fupEvaRHndnAEWl0jJFaC5OVyntXql8zaY0C6vO81IVUM5h6goPYZRdiN6Jz82TjrXOB6kQcamqEmN2IOTcGF8DRTPa6XcEORlHqHcSS1kruyNiD9QnZ_VG1w_wJdzA08wYn3mM1eBGC6GKsJshbypOpvMIeK4A5APqEnNGg0e51uH96HVYn4wqhjrAaqyThJPm926ajr_Z1OnOVx0p0yFqJh3fuBUCR-IH-zdKF1zCkj-erv7HaI8rYy" alt="Milimani Acacia Villa" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+            Available
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 14,500,000</p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Milimani Acacia Villa</h3>
+          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+            <span>Milimani, Naivasha</span>
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+            <span>4 Beds</span>
+            <span>3 Baths</span>
+            <span>0.5 Acre</span>
+          </div>
+          <footer class="pt-gutter-sm mt-auto">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
+              View Details
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Card 2: Available -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+        <div class="relative h-48 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-XcVbB1MWhnmcQKAqd22CpMErA0on-d1AMhEG6JI5DTJ_Tms5Hm6N6oksEMCUAKm4ivFIrkHN9T1N3aPheHbneLTHzPpKj42OZb4HN1GFY_I8g6Dud_550atm1ayVbUCIZO8sZTulWfa-q5O7vdbaCk_xCK4oZNaTla2yqAdKCxxdqRWX3ZRCkBv05JiFcy67outt1XKTwqKf58P7XL1u3k-JBcu2RFbg7y-C4_V8x6nJ93yS3KL9fOtqdyk" alt="Lakeview Veranda Bungalow" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+            Available
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 85,000 / mo</p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Lakeview Veranda Bungalow</h3>
+          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+            <span>Lakeview, Naivasha</span>
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+            <span>3 Beds</span>
+            <span>2 Baths</span>
+            <span>0.25 Acre</span>
+          </div>
+          <footer class="pt-gutter-sm mt-auto">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
+              View Details
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Card 3: Reserved -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+        <div class="relative h-48 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZnioBdRDH-_0ZxQGJHtmMPH9U34dhlAqi0EYoLoWZtl5qxEntfNJgGkzc4GOTpfsqBUgDt0Z4Ba6lFdfK9bv9YFJH3TQZ5gfD6ZbhZgN1a097wuNWmCe7_iKCxO-1UmaFyrBdpqxcEf1SxSMFUuLNFGeDIYGuhXQFyfobCnQcq21tRCg_vt4uhHJRYzuOGODCNsAl7NHqbu5BvvvmrlGpRilnz2BVzuMEjsieZCyNR7kE21DjI8ArSZAdbl4" alt="Karagita Prime Half-Acre Plot" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold">
+            Reserved
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 3,800,000</p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Karagita Acacia Plot</h3>
+          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+            <span>Karagita, Naivasha</span>
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+            <span>0.5 Acre</span>
+            <span>Freehold Title</span>
+          </div>
+          <footer class="pt-gutter-sm mt-auto">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-deep-crimson text-on-deep-crimson font-label text-label-lg font-bold hover:opacity-90">
+              Join Waitlist
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Card 4: Available -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+        <div class="relative h-48 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4YSQ2zJ8T3ekdlebhm1g91XN2tFvU0MePeZ7cRec4LhFwX5312nfdCL6HC_kw-PbQCeCtgtm7uGUNgXhKpw9Mqi2wWryYTn1cBmTy7b5mwWhxPF9WrYsCsX0DmligqDeHgdBwgMMJTpgkXFBDtlkFbm49BxaDe87T4ckH4riUaBYM73p449Oc3O4YaG9jT3h0oHAT5_N--Xjc6nwvFW0qbXyaWibxDlpSh149wgQPQZ1imOaLtBZTV1wbSyRasJBP" alt="Kayole Green Apartments" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+            Available
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 42,000 / mo</p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Kayole Green Apartments</h3>
+          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+            <span>Kayole, Naivasha</span>
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+            <span>2 Beds</span>
+            <span>2 Baths</span>
+            <span>1 Parking</span>
+          </div>
+          <footer class="pt-gutter-sm mt-auto">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
+              View Details
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Card 5: Sold -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+        <div class="relative h-48 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbqWwK3qDMC0n_LzpCQPyXIaSlBQ1gCv-2mx7UiT30i6jUKYpA3sRywfcHXZPeNRqUwVzp8I3ANtGUkuPCJwsOs3dfxxU6YujpOIXjJTNW19cJ7fouetWBHktz3jCyGC0EgsXaPi8WAx-FlNSTgiQ7Z_y3s1A3N_d2dW-RiHpwOs9hPPzOk55B3nkb27e9Ocq2moVBpFJqj9xX1QBum807c2sTRFE839IVBnqGXxV_soNSDtSoDw1vpJGg8ETR" alt="Kinungi Highland Cottage" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-forest-green text-on-forest-green font-label text-label-sm font-bold">
+            Sold
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 9,200,000</p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Kinungi Highland Cottage</h3>
+          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+            <span>Kinungi, Naivasha</span>
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+            <span>3 Beds</span>
+            <span>2 Baths</span>
+            <span>1.0 Acre</span>
+          </div>
+          <footer class="pt-gutter-sm mt-auto">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-forest-green bg-light-surface text-forest-green font-label text-label-lg font-bold hover:bg-light-primary-container">
+              Similar Listings
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Card 6: Available Commercial -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+        <div class="relative h-48 bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI-aUMspGRHD-wUnFtFJUNwNaNGUYVA5prnbeeiMiq-ipBlXwe1U0g_NzVJVknAmwcRUeg4z3M9BDmSSxI5-mDER6lqyqM74HALSWivoPUCkuQCQYhIxSnZF4YAxdMvhzfrtWIDIwgUvkICYwKvdnieqIbM2m1bqYNnLtO8pPXIIWo00mciS4JUtzCqm8mDcetQiGxLKm36uS3PxHq24A5ZWhRT94GeiQvvtYdu-Lg_M9p04ySllZs1apsNup2qQ" alt="Kenyatta Avenue Commercial Plaza" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+            Available
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 28,000,000</p>
+          <h3 class="font-headline text-headline-sm text-light-on-surface">Kenyatta Ave Office Block</h3>
+          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+            <span>Naivasha Town</span>
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+            <span>6 Suites</span>
+            <span>4,200 sq ft</span>
+          </div>
+          <footer class="pt-gutter-sm mt-auto">
+            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
+              View Details
+            </button>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+{% endblock %}
