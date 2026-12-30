@@ -35,7 +35,7 @@
     <form method="post" action="{% url 'send_all_reminders' %}" onsubmit="return confirm('Send monthly rent reminder emails to all active tenants with an email address?');">
       {% csrf_token %}
       <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_read</span>
+        <i data-lucide="mail-check" class="w-4 h-4"></i>
         <span>Send Reminders to All</span>
       </button>
     </form>
@@ -73,7 +73,7 @@
                 <form method="post" action="{% url 'send_tenant_reminder' tenant.id %}">
                   {% csrf_token %}
                   <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-forest-green text-on-forest-green font-label text-label-sm font-bold hover:opacity-90">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                    <i data-lucide="mail" class="w-4 h-4"></i>
                     <span>Send Reminder</span>
                   </button>
                 </form>

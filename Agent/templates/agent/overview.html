@@ -11,7 +11,7 @@
     <header class="flex items-center justify-between">
       <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Assigned Properties</h2>
       <span class="w-10 h-10 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home_work</span>
+        <i data-lucide="building-2" class="w-5 h-5"></i>
       </span>
     </header>
     <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_properties }}</p>
@@ -22,7 +22,7 @@
     <header class="flex items-center justify-between">
       <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Active Tenants</h2>
       <span class="w-10 h-10 rounded bg-vivid-green text-on-vivid-green flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <i data-lucide="users" class="w-5 h-5"></i>
       </span>
     </header>
     <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ active_tenants_count }}</p>
@@ -33,7 +33,7 @@
     <header class="flex items-center justify-between">
       <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Monthly Rent Due</h2>
       <span class="w-10 h-10 rounded bg-deep-crimson text-on-deep-crimson flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <i data-lucide="wallet" class="w-5 h-5"></i>
       </span>
     </header>
     <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">KES {{ total_rent_due|floatformat:0 }}</p>
@@ -44,7 +44,7 @@
     <header class="flex items-center justify-between">
       <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Open Inquiries</h2>
       <span class="w-10 h-10 rounded bg-bright-red text-on-bright-red flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inbox</span>
+        <i data-lucide="inbox" class="w-5 h-5"></i>
       </span>
     </header>
     <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ open_inquiries_count }}</p>
