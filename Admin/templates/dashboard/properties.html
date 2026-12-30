@@ -64,7 +64,7 @@
               </span>
             </td>
             <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">
-              {% if prop.assigned_caretaker %}{{ prop.assigned_caretaker.get_full_name|default:prop.assigned_caretaker.username }}{% else %}—{% endif %}
+              {{ prop.assigned_caretaker|default:"—" }}
             </td>
             <td class="px-gutter-lg py-gutter-md">
               <div class="flex items-center gap-gutter-sm">
@@ -81,7 +81,7 @@
                   data-bedrooms="{{ prop.bedrooms }}"
                   data-bathrooms="{{ prop.bathrooms }}"
                   data-size-label="{{ prop.size_label }}"
-                  data-caretaker="{{ prop.assigned_caretaker_id|default:'' }}"
+                  data-caretaker="{{ prop.assigned_caretaker|default:'' }}"
                   class="font-label text-label-sm font-bold text-forest-green hover:underline"
                 >
                   Edit
@@ -170,13 +170,8 @@
         </label>
       </div>
       <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker</span>
-        <select name="assigned_caretaker" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
-          <option value="">— Unassigned —</option>
-          {% for agent in agents %}
-            <option value="{{ agent.id }}">{{ agent.get_full_name|default:agent.username }}</option>
-          {% endfor %}
-        </select>
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker *</span>
+        <input type="text" name="caretaker_name" required placeholder="e.g. Alex Maina" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
       </label>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('add-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
@@ -254,13 +249,8 @@
         </label>
       </div>
       <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker</span>
-        <select id="edit-caretaker" name="assigned_caretaker" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
-          <option value="">— Unassigned —</option>
-          {% for agent in agents %}
-            <option value="{{ agent.id }}">{{ agent.get_full_name|default:agent.username }}</option>
-          {% endfor %}
-        </select>
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker *</span>
+        <input type="text" id="edit-caretaker" name="assigned_caretaker" required placeholder="e.g. Alex Maina" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
       </label>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('edit-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>

@@ -36,7 +36,7 @@ def admin_dashboard(request):
     occupied_properties = Property.objects.filter(status='Occupied').count()
     active_tenants = Tenant.objects.filter(status='Active').count()
     pending_inquiries = Inquiry.objects.filter(status='New').count()
-    recent_properties = Property.objects.select_related('assigned_caretaker')[:5]
+    recent_properties = Property.objects.all()[:5]
     recent_inquiries = Inquiry.objects.select_related('property')[:5]
 
     return render(request, 'dashboard/overview.html', {
@@ -160,7 +160,7 @@ def manage_properties(request):
         bedrooms = int(request.POST.get('bedrooms') or 0)
         bathrooms = int(request.POST.get('bathrooms') or 0)
         size_label = request.POST.get('size_label', '').strip()
-        caretaker_id = request.POST.get('assigned_caretaker') or None
+        assigned_caretaker = (request.POST.get('caretaker_name') or request.POST.get('assigned_caretaker') or '').strip()
 
         try:
             price = Decimal(price_raw)
@@ -170,7 +170,6 @@ def manage_properties(request):
         if not title:
             messages.error(request, 'Property title is required.')
         else:
-            caretaker = User.objects.filter(pk=caretaker_id).first() if caretaker_id else None
             Property.objects.create(
                 title=title,
                 location=location,
@@ -181,12 +180,12 @@ def manage_properties(request):
                 bedrooms=bedrooms,
                 bathrooms=bathrooms,
                 size_label=size_label,
-                assigned_caretaker=caretaker,
+                assigned_caretaker=assigned_caretaker,
             )
             messages.success(request, f'Property "{title}" added successfully.')
             return redirect('manage_properties')
 
-    properties = Property.objects.select_related('assigned_caretaker').all()
+    properties = Property.objects.all()
     agents = User.objects.filter(
         Q(is_superuser=True) | Q(is_staff=True) | Q(groups__name__in=['Admin', 'Agent'])
     ).distinct()
@@ -222,7 +221,7 @@ def edit_property(request, property_id):
         bedrooms = int(request.POST.get('bedrooms') or 0)
         bathrooms = int(request.POST.get('bathrooms') or 0)
         size_label = request.POST.get('size_label', '').strip()
-        caretaker_id = request.POST.get('assigned_caretaker') or None
+        assigned_caretaker = (request.POST.get('caretaker_name') or request.POST.get('assigned_caretaker') or '').strip()
 
         try:
             price = Decimal(price_raw)
@@ -241,7 +240,7 @@ def edit_property(request, property_id):
             prop.bedrooms = bedrooms
             prop.bathrooms = bathrooms
             prop.size_label = size_label
-            prop.assigned_caretaker = User.objects.filter(pk=caretaker_id).first() if caretaker_id else None
+            prop.assigned_caretaker = assigned_caretaker
             prop.save()
             messages.success(request, f'Property "{title}" updated successfully.')
     return redirect('manage_properties')
@@ -345,7 +344,7 @@ def manage_inquiries(request):
         property_id = request.POST.get('property') or None
         message = request.POST.get('message', '').strip()
         status = request.POST.get('status', 'New')
-        caretaker_id = request.POST.get('assigned_caretaker') or None
+        assigned_caretaker = (request.POST.get('caretaker_name') or request.POST.get('assigned_caretaker') or '').strip()
 
         if not full_name or not message:
             messages.error(request, 'Name and message are required.')

@@ -1,4 +1,3 @@
-from django.contrib.auth.models import User
 from django.db import models
 
 
@@ -37,13 +36,7 @@ class Property(models.Model):
     bedrooms = models.PositiveIntegerField(default=0)
     bathrooms = models.PositiveIntegerField(default=0)
     size_label = models.CharField(max_length=50, blank=True)
-    assigned_caretaker = models.ForeignKey(
-        User,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='caretaker_properties',
-    )
+    assigned_caretaker = models.CharField(max_length = 150, blank = False)
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
