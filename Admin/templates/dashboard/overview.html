@@ -116,7 +116,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <aside class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-forest-green text-on-forest-green flex-col justify-between border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex flex-col gap-gutter-lg p-gutter-lg">
         <!-- Brand Mark -->
-        <a href="../home/Home.html" class="flex items-center gap-gutter-sm pb-gutter-md border-b border-on-forest-green/15">
+        <a href="{% url 'home' %}" class="flex items-center gap-gutter-sm pb-gutter-md border-b border-on-forest-green/15">
           <div class="w-9 h-9 rounded bg-light-surface flex items-center justify-center relative overflow-hidden">
             <span class="material-symbols-outlined text-forest-green text-title-lg" aria-hidden="true">roofing</span>
             <span class="absolute bottom-0 right-0 w-3 h-3 bg-deep-crimson rounded-tl"></span>
@@ -129,11 +129,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Navigation Menu -->
         <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Navigation">
-          <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-deep-crimson text-on-deep-crimson font-label text-label-lg" data-design-text-token="label-lg">
+          <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-deep-crimson text-on-deep-crimson font-label text-label-lg" data-design-text-token="label-lg">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
             <span>Overview</span>
           </a>
-          <a href="#all-properties" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
+          <a href="{% url 'manage_users' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>Admins &amp; Agents</span>
+          </a>
+          <a href="{% url 'properties' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
             <span>All Properties</span>
           </a>
@@ -164,11 +168,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="p-gutter-lg border-t border-on-forest-green/15 flex flex-col gap-gutter-sm">
-        <a href="../agent-dashboard/AgentDashboard.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary-container hover:text-on-forest-green" data-design-text-token="label-sm">
+        <a href="{% url 'agent_dashboard' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary-container hover:text-on-forest-green" data-design-text-token="label-sm">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
           <span>Switch to Agent View</span>
         </a>
-        <a href="../login/Login.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary-container hover:text-on-forest-green" data-design-text-token="label-sm">
+        <a href="{% url 'logout' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary-container hover:text-on-forest-green" data-design-text-token="label-sm">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
           <span>Sign Out</span>
         </a>
