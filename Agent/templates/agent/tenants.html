@@ -2,26 +2,26 @@
 
 {% block title %}Tenants &amp; Rent Reminders — Jotemo Agent{% endblock %}
 {% block page_title %}Tenants &amp; Rent Reminders{% endblock %}
-{% block page_subtitle %}Notify active tenants about their monthly rent due via email.{% endblock %}
+{% block page_subtitle %}Track {{ current_month_label }} rent payments and send reminders only to unpaid tenants.{% endblock %}
 
 {% block content %}
 <!-- Metric Cards -->
 <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
-    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Tenants</h2>
-    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_tenants }}</p>
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Paid ({{ current_month_label }})</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ paid_count }}</p>
   </article>
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
-    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Active Leases</h2>
-    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ active_count }}</p>
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Unpaid ({{ current_month_label }})</h2>
+    <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ unpaid_count }}</p>
   </article>
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
-    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">With Email</h2>
-    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ with_email_count }}</p>
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Collected (KES)</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_collected|floatformat:0 }}</p>
   </article>
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
-    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Monthly Rent Due (KES)</h2>
-    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ total_rent|floatformat:0 }}</p>
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Remaining Due (KES)</h2>
+    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ total_due|floatformat:0 }}</p>
   </article>
 </section>
 
@@ -29,14 +29,14 @@
 <section class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
   <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
     <div>
-      <h2 class="font-headline text-headline-sm text-forest-green">Tenants Directory</h2>
-      <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_tenants }} records</span>
+      <h2 class="font-headline text-headline-sm text-forest-green">{{ current_month_label }} Rent Tracker</h2>
+      <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_tenants }} total tenants</span>
     </div>
-    <form method="post" action="{% url 'send_all_reminders' %}" onsubmit="return confirm('Send monthly rent reminder emails to all active tenants with an email address?');">
+    <form method="post" action="{% url 'send_all_reminders' %}" onsubmit="return confirm('Send monthly rent reminder emails to all UNPAID active tenants? Paid tenants will be skipped automatically.');">
       {% csrf_token %}
       <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
         <i data-lucide="mail-check" class="w-4 h-4"></i>
-        <span>Send Reminders to All</span>
+        <span>Remind Unpaid Tenants ({{ unpaid_count }})</span>
       </button>
     </form>
   </header>
@@ -47,39 +47,51 @@
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Tenant</th>
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Property / Unit</th>
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Rent (KES)</th>
-          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
-          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Email Notification</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">{{ current_month_label }}</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-light-outline-variant">
-        {% for tenant in tenants %}
+        {% for row in tenant_rows %}
           <tr class="hover:bg-light-surface-dim">
             <td class="px-gutter-lg py-gutter-md">
-              <p class="font-title text-title-md font-bold text-light-on-surface">{{ tenant.full_name }}</p>
-              <p class="font-label text-label-sm text-light-on-surface-variant">{{ tenant.email|default:"No email on file" }}</p>
+              <p class="font-title text-title-md font-bold text-light-on-surface">{{ row.tenant.full_name }}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">{{ row.tenant.email|default:"No email on file" }}</p>
             </td>
             <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">
-              {% if tenant.property %}{{ tenant.property.title }}{% else %}—{% endif %}
-              {% if tenant.unit_number %}<span class="text-label-sm font-bold text-forest-green"> ({{ tenant.unit_number }})</span>{% endif %}
+              {% if row.tenant.property %}{{ row.tenant.property.title }}{% else %}—{% endif %}
+              {% if row.tenant.unit_number %}<span class="text-label-sm font-bold text-forest-green"> ({{ row.tenant.unit_number }})</span>{% endif %}
             </td>
-            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ tenant.rent_amount|floatformat:0 }}</td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ row.tenant.rent_amount|floatformat:0 }}</td>
             <td class="px-gutter-lg py-gutter-md">
-              <span class="inline-flex px-gutter-sm py-0.5 rounded-full font-label text-label-sm font-bold {% if tenant.status == 'Active' %}bg-vivid-green text-on-vivid-green{% elif tenant.status == 'Pending' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-light-surface-container-high text-light-on-surface-variant{% endif %}">
-                {{ tenant.status }}
-              </span>
+              {% if row.is_paid %}
+                <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">Paid</span>
+                {% if row.payment.reference %}
+                  <p class="font-mono text-label-sm text-light-on-surface-variant mt-0.5">{{ row.payment.reference }}</p>
+                {% endif %}
+              {% else %}
+                <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-bright-red text-on-bright-red font-label text-label-sm font-bold">Unpaid</span>
+              {% endif %}
             </td>
             <td class="px-gutter-lg py-gutter-md">
-              {% if tenant.email %}
-                <form method="post" action="{% url 'send_tenant_reminder' tenant.id %}">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <form method="post" action="{% url 'mark_tenant_paid' row.tenant.id %}">
                   {% csrf_token %}
-                  <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-forest-green text-on-forest-green font-label text-label-sm font-bold hover:opacity-90">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                    <span>Send Reminder</span>
+                  <button type="submit" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded font-label text-label-sm font-bold border {% if row.is_paid %}border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-dim{% else %}border-forest-green text-forest-green hover:bg-light-primary-container{% endif %}">
+                    <i data-lucide="{% if row.is_paid %}undo-2{% else %}check{% endif %}" class="w-3.5 h-3.5"></i>
+                    <span>{% if row.is_paid %}Mark Unpaid{% else %}Mark Paid{% endif %}</span>
                   </button>
                 </form>
-              {% else %}
-                <span class="font-label text-label-sm text-light-on-surface-variant">Missing email</span>
-              {% endif %}
+                {% if not row.is_paid and row.tenant.email %}
+                  <form method="post" action="{% url 'send_tenant_reminder' row.tenant.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-forest-green text-on-forest-green font-label text-label-sm font-bold hover:opacity-90">
+                      <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                      <span>Remind</span>
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}

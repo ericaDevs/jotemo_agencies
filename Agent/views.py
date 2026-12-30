@@ -6,9 +6,10 @@ from django.core.mail import send_mail
 from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 
+from django.utils import timezone
 from Properties.models import Property
 from Support.models import Inquiry
-from Tenancy.models import Tenant
+from Tenancy.models import RentPayment, Tenant
 
 
 def is_admin_user(user):
@@ -173,18 +174,80 @@ def agent_tenants(request):
         messages.error(request, 'Access denied.')
         return redirect('login')
 
+    today = timezone.now().date()
+    current_month = today.replace(day=1)
+
     tenants = Tenant.objects.select_related('property').all()
-    active_tenants = tenants.filter(status='Active')
-    total_rent = active_tenants.aggregate(total=Sum('rent_amount'))['total'] or 0
-    with_email_count = active_tenants.exclude(email='').count()
+    payments_map = {
+        p.tenant_id: p
+        for p in RentPayment.objects.filter(month=current_month)
+    }
+
+    tenant_rows = []
+    paid_count = 0
+    unpaid_count = 0
+    total_collected = 0
+    total_due = 0
+
+    for t in tenants:
+        payment = payments_map.get(t.id)
+        is_paid = payment is not None and payment.status == 'Paid'
+        if t.status == 'Active':
+            if is_paid:
+                paid_count += 1
+                total_collected += payment.amount_paid
+            else:
+                unpaid_count += 1
+                total_due += t.rent_amount
+        tenant_rows.append({
+            'tenant': t,
+            'payment': payment,
+            'is_paid': is_paid,
+        })
 
     return render(request, 'agent/tenants.html', {
-        'tenants': tenants,
+        'tenant_rows': tenant_rows,
+        'current_month_label': current_month.strftime('%B %Y'),
         'total_tenants': tenants.count(),
-        'active_count': active_tenants.count(),
-        'with_email_count': with_email_count,
-        'total_rent': total_rent,
+        'paid_count': paid_count,
+        'unpaid_count': unpaid_count,
+        'total_collected': total_collected,
+        'total_due': total_due,
     })
+
+
+@login_required(login_url='login')
+def mark_tenant_paid(request, tenant_id):
+    if not (is_agent_user(request.user) or is_admin_user(request.user)):
+        messages.error(request, 'Access denied.')
+        return redirect('login')
+
+    if request.method == 'POST':
+        tenant = get_object_or_404(Tenant, pk=tenant_id)
+        current_month = timezone.now().date().replace(day=1)
+        reference = request.POST.get('reference', '').strip()
+
+        payment, _ = RentPayment.objects.get_or_create(
+            tenant=tenant,
+            month=current_month,
+            defaults={'amount_due': tenant.rent_amount},
+        )
+        if payment.status == 'Paid':
+            payment.status = 'Unpaid'
+            payment.amount_paid = 0
+            payment.paid_at = None
+            payment.reference = ''
+            payment.save()
+            messages.success(request, f'{tenant.full_name} marked as Unpaid for {current_month:%B %Y}.')
+        else:
+            payment.status = 'Paid'
+            payment.amount_due = tenant.rent_amount
+            payment.amount_paid = tenant.rent_amount
+            payment.paid_at = timezone.now()
+            payment.reference = reference
+            payment.save()
+            messages.success(request, f'{tenant.full_name} marked as Paid for {current_month:%B %Y}.')
+    return redirect('agent_tenants')
 
 
 @login_required(login_url='login')
@@ -213,23 +276,37 @@ def send_all_reminders(request):
         return redirect('login')
 
     if request.method == 'POST':
-        active_tenants = Tenant.objects.select_related('property').filter(status='Active')
+        current_month = timezone.now().date().replace(day=1)
+        paid_tenant_ids = RentPayment.objects.filter(
+            month=current_month,
+            status='Paid',
+        ).values_list('tenant_id', flat=True)
+
+        unpaid_tenants = (
+            Tenant.objects.select_related('property')
+            .filter(status='Active')
+            .exclude(id__in=paid_tenant_ids)
+        )
+
         sent = 0
-        skipped = 0
-        for tenant in active_tenants:
+        skipped_no_email = 0
+        for tenant in unpaid_tenants:
             if not tenant.email:
-                skipped += 1
+                skipped_no_email += 1
                 continue
             _send_rent_due_email(tenant)
             sent += 1
 
+        skipped_paid = len(set(paid_tenant_ids))
         if sent:
-            msg = f'Sent {sent} monthly rent reminder email(s).'
-            if skipped:
-                msg += f' Skipped {skipped} tenant(s) without an email address.'
+            msg = f'Sent {sent} reminder email(s) to unpaid tenants for {current_month:%B %Y}.'
+            if skipped_paid:
+                msg += f' Skipped {skipped_paid} already-paid tenant(s).'
+            if skipped_no_email:
+                msg += f' Skipped {skipped_no_email} without an email.'
             messages.success(request, msg)
         else:
-            messages.error(request, 'No active tenants with email addresses found.')
+            messages.success(request, f'No unpaid active tenants with email addresses for {current_month:%B %Y}.')
     return redirect('agent_tenants')
 
 
