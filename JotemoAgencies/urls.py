@@ -8,6 +8,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('about/', views.about, name='about'),
+    path('services/', views.services, name='services'),
     path('properties/', include('Properties.urls')),
     path('contacts/', include('Support.urls')),
     path('dashboard/admin/', include('Admin.urls')),

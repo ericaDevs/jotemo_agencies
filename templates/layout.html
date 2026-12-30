@@ -34,6 +34,7 @@
         <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary Navigation">
           <a href="{% url 'home' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'home' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Home</a>
           <a href="{% url 'properties' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'properties' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Properties</a>
+          <a href="{% url 'services' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'services' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Services</a>
           <a href="{% url 'about' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'about' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">About</a>
           <a href="{% url 'contacts' %}" class="font-label text-label-lg py-gutter-xs transition-colors duration-150 {% if request.resolver_match.url_name == 'contacts' %}text-forest-green border-b-2 border-deep-crimson font-bold{% else %}text-light-on-surface-variant hover:text-forest-green font-bold{% endif %}">Contacts</a>
         </nav>
@@ -49,6 +50,7 @@
         <div class="flex flex-col gap-gutter-xs">
           <a href="{% url 'home' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'home' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Home</a>
           <a href="{% url 'properties' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'properties' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Properties</a>
+          <a href="{% url 'services' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'services' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Services</a>
           <a href="{% url 'about' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'about' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">About</a>
           <a href="{% url 'contacts' %}" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'contacts' %}bg-light-primary-container text-forest-green border-l-4 border-deep-crimson{% else %}text-light-on-surface-variant hover:bg-light-surface-dim hover:text-forest-green{% endif %}">Contacts</a>
         </div>
@@ -76,6 +78,7 @@
           <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider font-bold">Navigation</h4>
           <a href="{% url 'home' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Home</a>
           <a href="{% url 'properties' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Properties</a>
+          <a href="{% url 'services' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Services</a>
           <a href="{% url 'about' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">About Us</a>
           <a href="{% url 'contacts' %}" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green">Contacts</a>
         </div>

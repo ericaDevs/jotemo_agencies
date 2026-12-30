@@ -1,0 +1,159 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}Services — Jotemo Agencies | Naivasha Real Estate{% endblock %}
+
+{% block content %}
+<main class="flex-1">
+  <section class="bg-light-surface py-section md:py-16">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <header class="mx-auto max-w-3xl text-center flex flex-col items-center gap-gutter-sm">
+        <p class="font-label text-label-sm text-deep-crimson uppercase tracking-widest font-bold">How we help</p>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-forest-green text-balance">
+          Real estate services, made personal
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          From finding the right place to looking after your investment, our Naivasha team is here to make every property decision clearer.
+        </p>
+      </header>
+
+      <div class="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full transition-shadow duration-200 hover:shadow-md">
+          <div class="relative h-52 overflow-hidden bg-light-surface-container">
+            <img src="{% static 'images/new apartments.jpg' %}" alt="Apartment building available through Jotemo Agencies" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+            <span class="absolute left-1/2 -bottom-6 -translate-x-1/2 w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant text-forest-green flex items-center justify-center shadow-sm">
+              <span class="w-6 h-6" data-lucide-icon="House" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="p-gutter-lg pt-10 flex flex-col items-center text-center gap-gutter-sm flex-1">
+            <h2 class="font-headline text-headline-sm text-forest-green">Buying &amp; selling</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Find a home that fits your plans or sell with local market guidance and support through each step.
+            </p>
+            <a href="{% url 'properties' %}" class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-deep-crimson hover:text-forest-green transition-colors">
+              <span>Explore properties</span>
+              <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full transition-shadow duration-200 hover:shadow-md">
+          <div class="relative h-52 overflow-hidden bg-light-surface-container">
+            <img src="{% static 'images/francate apartments.jpg' %}" alt="Residential apartments in Naivasha" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+            <span class="absolute left-1/2 -bottom-6 -translate-x-1/2 w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant text-forest-green flex items-center justify-center shadow-sm">
+              <span class="w-6 h-6" data-lucide-icon="KeyRound" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="p-gutter-lg pt-10 flex flex-col items-center text-center gap-gutter-sm flex-1">
+            <h2 class="font-headline text-headline-sm text-forest-green">Lettings &amp; tenant placement</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              We connect quality tenants with well-matched homes and help landlords keep the letting process straightforward.
+            </p>
+            <a href="{% url 'contacts' %}" class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-deep-crimson hover:text-forest-green transition-colors">
+              <span>Ask about lettings</span>
+              <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full transition-shadow duration-200 hover:shadow-md">
+          <div class="relative h-52 overflow-hidden bg-light-surface-container">
+            <img src="{% static 'images/lakes apartments.jpg' %}" alt="The Lake's Apartments managed in Naivasha" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+            <span class="absolute left-1/2 -bottom-6 -translate-x-1/2 w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant text-forest-green flex items-center justify-center shadow-sm">
+              <span class="w-6 h-6" data-lucide-icon="Building2" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="p-gutter-lg pt-10 flex flex-col items-center text-center gap-gutter-sm flex-1">
+            <h2 class="font-headline text-headline-sm text-forest-green">Property management</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Protect your property's value with responsive oversight, clear rent reporting, and dependable tenant support.
+            </p>
+            <a href="{% url 'contacts' %}" class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-deep-crimson hover:text-forest-green transition-colors">
+              <span>Discuss management</span>
+              <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full transition-shadow duration-200 hover:shadow-md">
+          <div class="relative h-52 overflow-hidden bg-light-surface-container">
+            <img src="{% static 'images/hero_section_image.jpeg' %}" alt="Naivasha apartment property listed by Jotemo Agencies" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+            <span class="absolute left-1/2 -bottom-6 -translate-x-1/2 w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant text-forest-green flex items-center justify-center shadow-sm">
+              <span class="w-6 h-6" data-lucide-icon="MapPin" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="p-gutter-lg pt-10 flex flex-col items-center text-center gap-gutter-sm flex-1">
+            <h2 class="font-headline text-headline-sm text-forest-green">Land &amp; due diligence</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Explore land opportunities with practical local insight and guidance on the checks to make before you buy.
+            </p>
+            <a href="{% url 'contacts' %}" class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-deep-crimson hover:text-forest-green transition-colors">
+              <span>Talk to our team</span>
+              <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full transition-shadow duration-200 hover:shadow-md">
+          <div class="relative h-52 overflow-hidden bg-light-surface-container">
+            <img src="{% static 'images/nelfix appartments.jpg' %}" alt="Residential property in Naivasha" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+            <span class="absolute left-1/2 -bottom-6 -translate-x-1/2 w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant text-forest-green flex items-center justify-center shadow-sm">
+              <span class="w-6 h-6" data-lucide-icon="BadgeCheck" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="p-gutter-lg pt-10 flex flex-col items-center text-center gap-gutter-sm flex-1">
+            <h2 class="font-headline text-headline-sm text-forest-green">Property valuation</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Get an informed view of your property's market position to help plan a sale, rental, or investment.
+            </p>
+            <a href="{% url 'contacts' %}" class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-deep-crimson hover:text-forest-green transition-colors">
+              <span>Request a valuation</span>
+              <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-light-surface rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full transition-shadow duration-200 hover:shadow-md">
+          <div class="relative h-52 overflow-hidden bg-light-surface-container">
+            <img src="{% static 'images/hero section.jpeg' %}" alt="Apartment property available for investment in Naivasha" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+            <span class="absolute left-1/2 -bottom-6 -translate-x-1/2 w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant text-forest-green flex items-center justify-center shadow-sm">
+              <span class="w-6 h-6" data-lucide-icon="Briefcase" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="p-gutter-lg pt-10 flex flex-col items-center text-center gap-gutter-sm flex-1">
+            <h2 class="font-headline text-headline-sm text-forest-green">Investment advice</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Make your next move with local knowledge of Naivasha neighbourhoods, rental demand, and growth areas.
+            </p>
+            <a href="{% url 'contacts' %}" class="mt-auto pt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-deep-crimson hover:text-forest-green transition-colors">
+              <span>Plan an investment</span>
+              <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-green text-on-forest-green border-t-4 border-deep-crimson overflow-hidden">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
+      <div class="flex flex-col items-start gap-gutter-md">
+        <p class="font-label text-label-sm text-light-primary-container uppercase tracking-widest font-bold">Let's talk property</p>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-forest-green text-balance">
+          Your next move starts with a conversation.
+        </h2>
+        <p class="font-body text-body-lg text-light-primary-container max-w-xl text-pretty">
+          Tell us what you're looking for. Our Naivasha team will help you find the right service and a clear next step.
+        </p>
+        <a href="{% url 'contacts' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-pure-white text-forest-green font-label text-label-lg font-bold shadow-sm hover:bg-light-primary-container transition-colors">
+          <span>Get in touch</span>
+          <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="relative min-h-64 sm:min-h-80 rounded-md overflow-hidden border border-on-forest-green/20">
+        <img src="{% static 'images/lakes apartments.jpg' %}" alt="The Lake's Apartments, a Naivasha property supported by Jotemo Agencies" class="absolute inset-0 w-full h-full object-cover">
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
