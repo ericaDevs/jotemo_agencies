@@ -30,3 +30,36 @@ class Tenant(models.Model):
 
     def __str__(self):
         return self.full_name
+
+
+class RentPayment(models.Model):
+    STATUS_CHOICES = [
+        ('Unpaid', 'Unpaid'),
+        ('Partial', 'Partial'),
+        ('Paid', 'Paid'),
+    ]
+
+    tenant = models.ForeignKey(
+        Tenant,
+        on_delete=models.CASCADE,
+        related_name='payments',
+    )
+    month = models.DateField(help_text='First day of the billing month (e.g. 2026-12-01)')
+    amount_due = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    amount_paid = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Unpaid')
+    reference = models.CharField(max_length=100, blank=True, help_text='Optional M-Pesa or bank reference code')
+    paid_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-month', '-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['tenant', 'month'],
+                name='unique_tenant_payment_month',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.tenant.full_name} — {self.month:%b %Y} ({self.status})'
