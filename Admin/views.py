@@ -36,7 +36,7 @@ def admin_dashboard(request):
     occupied_properties = Property.objects.filter(status='Occupied').count()
     active_tenants = Tenant.objects.filter(status='Active').count()
     pending_inquiries = Inquiry.objects.filter(status='New').count()
-    recent_properties = Property.objects.select_related('assigned_agent')[:5]
+    recent_properties = Property.objects.select_related('assigned_caretaker')[:5]
     recent_inquiries = Inquiry.objects.select_related('property')[:5]
 
     return render(request, 'dashboard/overview.html', {
@@ -160,7 +160,7 @@ def manage_properties(request):
         bedrooms = int(request.POST.get('bedrooms') or 0)
         bathrooms = int(request.POST.get('bathrooms') or 0)
         size_label = request.POST.get('size_label', '').strip()
-        agent_id = request.POST.get('assigned_agent') or None
+        caretaker_id = request.POST.get('assigned_caretaker') or None
 
         try:
             price = Decimal(price_raw)
@@ -170,7 +170,7 @@ def manage_properties(request):
         if not title:
             messages.error(request, 'Property title is required.')
         else:
-            agent = User.objects.filter(pk=agent_id).first() if agent_id else None
+            caretaker = User.objects.filter(pk=caretaker_id).first() if caretaker_id else None
             Property.objects.create(
                 title=title,
                 location=location,
@@ -181,12 +181,12 @@ def manage_properties(request):
                 bedrooms=bedrooms,
                 bathrooms=bathrooms,
                 size_label=size_label,
-                assigned_agent=agent,
+                assigned_caretaker=caretaker,
             )
             messages.success(request, f'Property "{title}" added successfully.')
             return redirect('manage_properties')
 
-    properties = Property.objects.select_related('assigned_agent').all()
+    properties = Property.objects.select_related('assigned_caretaker').all()
     agents = User.objects.filter(
         Q(is_superuser=True) | Q(is_staff=True) | Q(groups__name__in=['Admin', 'Agent'])
     ).distinct()
@@ -303,7 +303,7 @@ def manage_inquiries(request):
         property_id = request.POST.get('property') or None
         message = request.POST.get('message', '').strip()
         status = request.POST.get('status', 'New')
-        agent_id = request.POST.get('assigned_agent') or None
+        caretaker_id = request.POST.get('assigned_caretaker') or None
 
         if not full_name or not message:
             messages.error(request, 'Name and message are required.')

@@ -37,12 +37,12 @@ class Property(models.Model):
     bedrooms = models.PositiveIntegerField(default=0)
     bathrooms = models.PositiveIntegerField(default=0)
     size_label = models.CharField(max_length=50, blank=True)
-    assigned_agent = models.ForeignKey(
+    assigned_caretaker = models.ForeignKey(
         User,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name='assigned_properties',
+        related_name='caretaker_properties',
     )
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

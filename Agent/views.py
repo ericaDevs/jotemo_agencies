@@ -30,9 +30,7 @@ def is_agent_user(user):
 
 
 def _agent_properties_qs(user):
-    if is_admin_user(user):
-        return Property.objects.all()
-    return Property.objects.filter(Q(assigned_agent=user) | Q(assigned_agent__isnull=True))
+    return Property.objects.all()
 
 
 def _agent_inquiries_qs(user):

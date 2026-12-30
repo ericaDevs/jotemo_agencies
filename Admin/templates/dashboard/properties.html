@@ -45,7 +45,7 @@
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Location</th>
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Price (KES)</th>
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
-          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Agent</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Caretaker</th>
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
         </tr>
       </thead>
@@ -64,7 +64,7 @@
               </span>
             </td>
             <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">
-              {% if prop.assigned_agent %}{{ prop.assigned_agent.get_full_name|default:prop.assigned_agent.username }}{% else %}—{% endif %}
+              {% if prop.assigned_caretaker %}{{ prop.assigned_caretaker.get_full_name|default:prop.assigned_caretaker.username }}{% else %}—{% endif %}
             </td>
             <td class="px-gutter-lg py-gutter-md">
               <form method="post" action="{% url 'delete_property' prop.id %}" onsubmit="return confirm('Delete property {{ prop.title }}?');">
@@ -150,8 +150,8 @@
         </label>
       </div>
       <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Agent</span>
-        <select name="assigned_agent" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker</span>
+        <select name="assigned_caretaker" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
           <option value="">— Unassigned —</option>
           {% for agent in agents %}
             <option value="{{ agent.id }}">{{ agent.get_full_name|default:agent.username }}</option>
