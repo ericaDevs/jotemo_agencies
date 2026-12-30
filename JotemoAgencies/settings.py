@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -131,11 +132,26 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-DEFAULT_FROM_EMAIL = 'Jotemo Agencies <info@jotemoagencies.co.ke>'
-# For production SMTP, update MAILERS['default'] to use smtp.EmailBackend.
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Jotemo Agencies <info@jotemoagencies.co.ke>')
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Brevo SMTP configuration (set BREVO_SMTP_USER & BREVO_SMTP_KEY in environment for live sending)
+BREVO_SMTP_USER = os.environ.get('BREVO_SMTP_USER', '')
+BREVO_SMTP_KEY = os.environ.get('BREVO_SMTP_KEY', '')
+
+if BREVO_SMTP_USER and BREVO_SMTP_KEY:
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+            'HOST': 'smtp-relay.brevo.com',
+            'PORT': 587,
+            'USE_TLS': True,
+            'USERNAME': BREVO_SMTP_USER,
+            'PASSWORD': BREVO_SMTP_KEY,
+        },
+    }
+else:
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        },
+    }

@@ -616,6 +616,9 @@
   .justify-end {
     justify-content: flex-end;
   }
+  .gap-1 {
+    gap: var(--spacing);
+  }
   .gap-gutter-lg {
     gap: var(--spacing-gutter-lg);
   }
