@@ -25,14 +25,78 @@
   </article>
 </section>
 
-<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
-  <!-- Add Tenant Form -->
-  <section class="xl:col-span-4 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
-    <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-md border-b-4 border-deep-crimson">
-      <h2 class="font-headline text-headline-sm text-on-forest-green">Add Tenant</h2>
-      <p class="font-body text-body-md text-light-primary-container">Register a new tenant and lease.</p>
+<!-- Full-Width Tenants Table -->
+<section class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+  <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+    <div>
+      <h2 class="font-headline text-headline-sm text-forest-green">Tenants Directory</h2>
+      <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_tenants }} records</span>
+    </div>
+    <button type="button" onclick="openModal('add-tenant-modal')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+      <span>Add New Tenant</span>
+    </button>
+  </header>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-dim border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Tenant</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Property / Unit</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Rent (KES)</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for tenant in tenants %}
+          <tr class="hover:bg-light-surface-dim">
+            <td class="px-gutter-lg py-gutter-md">
+              <p class="font-title text-title-md font-bold text-light-on-surface">{{ tenant.full_name }}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">{{ tenant.phone }}</p>
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">
+              {% if tenant.property %}{{ tenant.property.title }}{% else %}—{% endif %}
+              {% if tenant.unit_number %}<span class="text-label-sm font-bold text-forest-green"> ({{ tenant.unit_number }})</span>{% endif %}
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ tenant.rent_amount|floatformat:0 }}</td>
+            <td class="px-gutter-lg py-gutter-md">
+              <span class="inline-flex px-gutter-sm py-0.5 rounded-full font-label text-label-sm font-bold {% if tenant.status == 'Active' %}bg-vivid-green text-on-vivid-green{% elif tenant.status == 'Pending' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-light-surface-container-high text-light-on-surface-variant{% endif %}">
+                {{ tenant.status }}
+              </span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md">
+              <form method="post" action="{% url 'delete_tenant' tenant.id %}" onsubmit="return confirm('Delete tenant {{ tenant.full_name }}?');">
+                {% csrf_token %}
+                <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
+              No tenants found in the database yet. Click <strong>Add New Tenant</strong> to register one.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Centered Add Tenant Modal -->
+<div id="add-tenant-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-gutter-md" onclick="if(event.target===this) closeModal('add-tenant-modal')">
+  <div class="w-full max-w-lg bg-light-surface border border-light-outline-variant rounded-md shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+    <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-md border-b-4 border-deep-crimson flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-headline-sm text-on-forest-green">Add New Tenant</h2>
+        <p class="font-body text-body-md text-light-primary-container">Register a new tenant and lease.</p>
+      </div>
+      <button type="button" onclick="closeModal('add-tenant-modal')" aria-label="Close modal" class="w-9 h-9 rounded hover:bg-on-forest-green/10 flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
     </header>
-    <form method="post" action="{% url 'manage_tenants' %}" class="p-gutter-lg flex flex-col gap-gutter-md">
+    <form method="post" action="{% url 'manage_tenants' %}" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
       {% csrf_token %}
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-sm font-bold text-light-on-surface">Full Name *</span>
@@ -83,64 +147,20 @@
           {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
         </select>
       </label>
-      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
-        <span>Add Tenant</span>
-      </button>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" onclick="closeModal('add-tenant-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
+        <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <span>Save Tenant</span>
+        </button>
+      </div>
     </form>
-  </section>
-
-  <!-- Tenants Table -->
-  <section class="xl:col-span-8 bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
-    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
-      <h2 class="font-headline text-headline-sm text-forest-green">Tenants Directory</h2>
-      <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_tenants }} records</span>
-    </header>
-    <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse">
-        <thead class="bg-light-surface-dim border-b border-light-outline-variant">
-          <tr>
-            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Tenant</th>
-            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Property / Unit</th>
-            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Rent (KES)</th>
-            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
-            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-light-outline-variant">
-          {% for tenant in tenants %}
-            <tr class="hover:bg-light-surface-dim">
-              <td class="px-gutter-lg py-gutter-md">
-                <p class="font-title text-title-md font-bold text-light-on-surface">{{ tenant.full_name }}</p>
-                <p class="font-label text-label-sm text-light-on-surface-variant">{{ tenant.phone }}</p>
-              </td>
-              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">
-                {% if tenant.property %}{{ tenant.property.title }}{% else %}—{% endif %}
-                {% if tenant.unit_number %}<span class="text-label-sm font-bold text-forest-green"> ({{ tenant.unit_number }})</span>{% endif %}
-              </td>
-              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ tenant.rent_amount|floatformat:0 }}</td>
-              <td class="px-gutter-lg py-gutter-md">
-                <span class="inline-flex px-gutter-sm py-0.5 rounded-full font-label text-label-sm font-bold {% if tenant.status == 'Active' %}bg-vivid-green text-on-vivid-green{% elif tenant.status == 'Pending' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-light-surface-container-high text-light-on-surface-variant{% endif %}">
-                  {{ tenant.status }}
-                </span>
-              </td>
-              <td class="px-gutter-lg py-gutter-md">
-                <form method="post" action="{% url 'delete_tenant' tenant.id %}" onsubmit="return confirm('Delete tenant {{ tenant.full_name }}?');">
-                  {% csrf_token %}
-                  <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
-                </form>
-              </td>
-            </tr>
-          {% empty %}
-            <tr>
-              <td colspan="5" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
-                No tenants found in the database yet. Use the form on the left to add one.
-              </td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
+  </div>
 </div>
+
+<script>
+  function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal('add-tenant-modal'); });
+</script>
 {% endblock %}
