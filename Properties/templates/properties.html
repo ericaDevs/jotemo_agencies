@@ -142,8 +142,8 @@
               {% if prop.size_label %}<span>{{ prop.size_label }}</span>{% endif %}
             </div>
             <footer class="pt-gutter-sm mt-auto">
-              <a href="{% url 'contacts' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
-                Inquire Now
+              <a href="{% url 'property_detail' prop.slug %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
+                View Details
               </a>
             </footer>
           </div>

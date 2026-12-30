@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 
 class Property(models.Model):
@@ -28,6 +29,7 @@ class Property(models.Model):
     ]
 
     title = models.CharField(max_length=150)
+    slug = models.SlugField(max_length=180, unique=True, blank=True)
     location = models.CharField(max_length=100, choices=LOCATIONS, default='Milimani')
     property_type = models.CharField(max_length=30, choices=PROPERTY_TYPES, default='House')
     listing_type = models.CharField(max_length=10, choices=LISTING_TYPES, default='Rent')
@@ -43,6 +45,17 @@ class Property(models.Model):
     class Meta:
         verbose_name_plural = 'Properties'
         ordering = ['-created_at']
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.title) or 'property'
+            slug = base_slug
+            counter = 1
+            while Property.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f'{base_slug}-{counter}'
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f'{self.title} ({self.location})'

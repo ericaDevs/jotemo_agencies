@@ -1,0 +1,127 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{{ property.title }} — Jotemo Agencies | Naivasha Real Estate{% endblock %}
+
+{% block body_class %}bg-light-surface-dim text-light-on-surface font-body antialiased{% endblock %}
+
+{% block content %}
+<main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-gutter-xs font-label text-label-sm font-bold text-light-on-surface-variant" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}" class="hover:text-forest-green">Home</a>
+    <span>/</span>
+    <a href="{% url 'properties' %}" class="hover:text-forest-green">Properties</a>
+    <span>/</span>
+    <span class="text-forest-green">{{ property.title }}</span>
+  </nav>
+
+  <!-- Main Detail Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <!-- Left: Image Gallery -->
+    <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+      <div class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm aspect-[16/10] flex items-center justify-center relative">
+        {% if images %}
+          <img id="main-property-image" src="{{ images.0.image.url }}" alt="{{ property.title }}" class="w-full h-full object-cover">
+        {% else %}
+          <span class="material-symbols-outlined text-display-lg text-forest-green/40" aria-hidden="true">apartment</span>
+        {% endif %}
+        <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm font-bold {% if property.status == 'Available' %}bg-vivid-green text-on-vivid-green{% elif property.status == 'Reserved' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-forest-green text-on-forest-green{% endif %}">
+          {{ property.status }}
+        </span>
+      </div>
+
+      {% if images|length > 1 %}
+        <div class="grid grid-cols-4 sm:grid-cols-5 gap-gutter-sm">
+          {% for img in images %}
+            <button
+              type="button"
+              onclick="setMainImage('{{ img.image.url }}', this)"
+              class="thumbnail-btn aspect-square rounded overflow-hidden border-2 {% if forloop.first %}border-forest-green{% else %}border-light-outline-variant{% endif %} hover:border-forest-green transition-colors"
+            >
+              <img src="{{ img.image.url }}" alt="{{ property.title }} image {{ forloop.counter }}" class="w-full h-full object-cover">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Description -->
+      <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-forest-green">About This Property</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant whitespace-pre-line">
+          {% if property.description %}{{ property.description }}{% else %}Located in {{ property.location }}, Naivasha. Contact Jotemo Agencies for full details and to schedule a viewing.{% endif %}
+        </p>
+      </div>
+    </section>
+
+    <!-- Right: Summary Card -->
+    <aside class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm sticky top-28">
+      <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-lg border-b-4 border-deep-crimson">
+        <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold uppercase mb-gutter-xs">
+          {% if property.listing_type == 'Sale' %}For Sale{% else %}For Rent{% endif %} • {{ property.property_type }}
+        </span>
+        <h1 class="font-headline text-headline-md text-on-forest-green">{{ property.title }}</h1>
+        <p class="font-body text-body-md text-light-primary-container flex items-center gap-gutter-xs mt-1">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+          <span>{{ property.location }}, Naivasha</span>
+        </p>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div>
+          <p class="font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Price</p>
+          <p class="font-headline text-headline-lg text-forest-green tabular-nums">
+            KES {{ property.price|floatformat:0 }}{% if property.listing_type == 'Rent' %} <span class="text-title-md font-normal text-light-on-surface-variant">/ mo</span>{% endif %}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm py-gutter-md border-y border-light-outline-variant text-center">
+          <div>
+            <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">{{ property.bedrooms }}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Beds</p>
+          </div>
+          <div>
+            <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">{{ property.bathrooms }}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Baths</p>
+          </div>
+          <div>
+            <p class="font-title text-title-md font-bold text-forest-green">{{ property.size_label|default:"—" }}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Size</p>
+          </div>
+        </div>
+
+        {% if property.assigned_caretaker %}
+          <div class="flex items-center justify-between text-body-md">
+            <span class="font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Caretaker</span>
+            <span class="font-title font-bold text-light-on-surface">{{ property.assigned_caretaker }}</span>
+          </div>
+        {% endif %}
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="{% url 'contacts' %}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+            <span>Inquire / Schedule Viewing</span>
+          </a>
+          <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded border border-forest-green text-forest-green font-label text-label-lg font-bold hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to All Properties</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+  function setMainImage(url, btn) {
+    const main = document.getElementById('main-property-image');
+    if (main) main.src = url;
+    document.querySelectorAll('.thumbnail-btn').forEach(el => {
+      el.classList.remove('border-forest-green');
+      el.classList.add('border-light-outline-variant');
+    });
+    btn.classList.remove('border-light-outline-variant');
+    btn.classList.add('border-forest-green');
+  }
+</script>
+{% endblock %}
