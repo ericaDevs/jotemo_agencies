@@ -55,7 +55,7 @@
       </div>
 
       <div class="p-gutter-lg border-t border-on-forest-green/15 flex flex-col gap-gutter-sm">
-        <a href="{% url 'logout' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-light-primary-container hover:text-on-forest-green">
+        <a href="{% url 'logout' %}?role=admin" class="inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-light-primary-container hover:text-on-forest-green">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
           <span>Sign Out</span>
         </a>
@@ -79,7 +79,7 @@
             <a href="{% url 'manage_properties' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Props</a>
             <a href="{% url 'manage_tenants' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Tenants</a>
             <a href="{% url 'manage_inquiries' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Inq</a>
-            <a href="{% url 'logout' %}" class="px-gutter-sm py-1 rounded bg-bright-red text-on-bright-red font-label text-label-sm font-bold">Out</a>
+            <a href="{% url 'logout' %}?role=admin" class="px-gutter-sm py-1 rounded bg-bright-red text-on-bright-red font-label text-label-sm font-bold">Out</a>
           </div>
           <div class="hidden sm:flex flex-col text-right pl-gutter-md border-l border-light-outline-variant">
             <span class="font-label text-label-lg font-bold text-light-on-surface leading-none">{{ request.user.get_full_name|default:request.user.username }}</span>
