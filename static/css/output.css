@@ -998,9 +998,6 @@
     .sm\:p-gutter-xl {
       padding: var(--spacing-gutter-xl);
     }
-    .sm\:px-gutter-lg {
-      padding-inline: var(--spacing-gutter-lg);
-    }
     .sm\:px-gutter-xl {
       padding-inline: var(--spacing-gutter-xl);
     }
