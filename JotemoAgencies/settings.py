@@ -16,6 +16,16 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from .env if present
+_env_path = BASE_DIR / '.env'
+if _env_path.exists():
+    for _line in _env_path.read_text(encoding='utf-8').splitlines():
+        _line = _line.strip()
+        if not _line or _line.startswith('#') or '=' not in _line:
+            continue
+        _key, _val = _line.split('=', 1)
+        os.environ.setdefault(_key.strip(), _val.strip().strip('"').strip("'"))
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -142,11 +152,13 @@ if BREVO_SMTP_USER and BREVO_SMTP_KEY:
     MAILERS = {
         'default': {
             'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
-            'HOST': 'smtp-relay.brevo.com',
-            'PORT': 587,
-            'USE_TLS': True,
-            'USERNAME': BREVO_SMTP_USER,
-            'PASSWORD': BREVO_SMTP_KEY,
+            'OPTIONS': {
+                'host': 'smtp-relay.brevo.com',
+                'port': 465,
+                'use_ssl': True,
+                'username': BREVO_SMTP_USER,
+                'password': BREVO_SMTP_KEY,
+            },
         },
     }
 else:
