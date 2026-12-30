@@ -1,508 +1,316 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home — Jotemo Agencies | Naivasha Real Estate</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'forest-green': '#14532D',
-        'on-forest-green': '#FFFFFF',
-        'deep-crimson': '#8B0000',
-        'on-deep-crimson': '#FFFFFF',
-        'vivid-green': '#22C55E',
-        'on-vivid-green': '#002109',
-        'bright-red': '#DC2626',
-        'on-bright-red': '#FFFFFF',
-        'pure-white': '#FFFFFF',
-        'soft-off-white': '#F8FAF9',
-        'charcoal': '#1E293B',
-        'light-primary': '#14532D',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#EAF3E8',
-        'light-on-primary-container': '#00210D',
-        'light-secondary': '#8B0000',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEDEA',
-        'light-on-secondary-container': '#410000',
-        'light-surface': '#FFFFFF',
-        'light-surface-dim': '#F8FAF9',
-        'light-surface-container-low': '#F8FAF9',
-        'light-surface-container': '#EAF3E8',
-        'light-surface-container-high': '#DCE5DA',
-        'light-on-surface': '#1E293B',
-        'light-on-surface-variant': '#545F73',
-        'light-outline': '#8691A7',
-        'light-outline-variant': '#DCE5DA',
-        'light-success': '#22C55E',
-        'light-on-success': '#002109',
-        'light-success-container': '#C5FFC9',
-        'light-on-success-container': '#003915',
-        'light-error': '#DC2626',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#410002',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Fanwood Text"', 'sans-serif'],
-        'headline': ['"Fanwood Text"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '0.4px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.3px', fontWeight: '400' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+{% extends 'layout.html' %}
+{% load static %}
 
-    <!-- Sticky Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant shadow-sm">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-        <!-- Jotemo Agencies Logo -->
-        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
-          <div class="w-10 h-10 rounded bg-forest-green flex items-center justify-center relative overflow-hidden shadow-sm">
-            <span class="material-symbols-outlined text-on-forest-green text-title-lg" aria-hidden="true">roofing</span>
-            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-deep-crimson rounded-tl"></span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline text-headline-sm text-forest-green leading-none" data-design-text-token="headline-sm">Jotemo Agencies</span>
-            <span class="font-label text-label-sm text-deep-crimson uppercase tracking-wider" data-design-text-token="label-sm">Naivasha Real Estate</span>
-          </div>
-        </a>
+{% block title %}Home — Jotemo Agencies | Naivasha Real Estate{% endblock %}
 
-        <!-- Primary Navigation Links -->
-        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary Navigation">
-          <a href="../home/Home.html" class="font-label text-label-lg text-forest-green border-b-2 border-deep-crimson py-gutter-xs" data-design-text-token="label-lg">Home</a>
-          <a href="../properties/Properties.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-forest-green py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Properties</a>
-          <a href="../about/About.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-forest-green py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
-          <a href="../contacts/Contacts.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-forest-green py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Contacts</a>
-        </nav>
+{% block content %}
+<main class="flex-1">
+  <!-- Hero Section -->
+  <section class="relative min-h-[520px] md:min-h-[560px] flex items-center py-section">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnJhj8bqnrrlTg92kkjCPoX0R59Hf0WdyBAPD1O7r6EI8ZsyqYSU9Ga6KkMNKRF2Vo1jT2lMI8ebPul19Llwpa5QrVuJIamAkdaPJDI7KbuxqxGrHZLNicv-ye3TD75epp7qrQBYIIkkb8gDHurEDtrBd1uyR0eG3eeizy6uuCA_i7NiJdLm2D6GNkvjQG2acFQiuQKef_3AzGe1dFuJc2LXFCt2SSxAlRnDUi7qcQXj3du4mISx7l" alt="Modern residential villa overlooking Lake Naivasha with acacia trees" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-forest-green/75"></div>
 
-        <!-- Login CTA -->
-        <div class="flex items-center gap-gutter-md shrink-0">
-          <a href="../login/Login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span data-design-text-token="label-lg">Login</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <main class="flex-1">
-      <!-- Hero Section -->
-      <section class="relative min-h-[560px] flex items-center py-section">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnJhj8bqnrrlTg92kkjCPoX0R59Hf0WdyBAPD1O7r6EI8ZsyqYSU9Ga6KkMNKRF2Vo1jT2lMI8ebPul19Llwpa5QrVuJIamAkdaPJDI7KbuxqxGrHZLNicv-ye3TD75epp7qrQBYIIkkb8gDHurEDtrBd1uyR0eG3eeizy6uuCA_i7NiJdLm2D6GNkvjQG2acFQiuQKef_3AzGe1dFuJc2LXFCt2SSxAlRnDUi7qcQXj3du4mISx7l" alt="Modern residential villa overlooking Lake Naivasha with acacia trees" class="absolute inset-0 w-full h-full object-cover">
-        <div class="absolute inset-0 bg-forest-green/75"></div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin w-full flex flex-col items-center text-center gap-gutter-xl">
-          <div class="max-w-3xl flex flex-col items-center gap-gutter-md">
-            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
-              Trusted in Nakuru County Since 2012
-            </span>
-            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-forest-green text-balance" data-design-text-token="display-lg">
-              Find Your Home in Naivasha
-            </h1>
-            <p class="font-body text-body-lg text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-lg">
-              Verified residential homes, lakeside villas, prime plots, and managed rentals across Milimani, Lakeview, Kayole, Karagita, and Kinungi.
-            </p>
-          </div>
-
-          <!-- Overlay Search Bar -->
-          <div class="w-full max-w-5xl bg-light-surface rounded-md shadow-xl p-gutter-lg border border-light-outline-variant text-left">
-            <!-- Search Tabs -->
-            <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md mb-gutter-md">
-              <button type="button" id="tab-buy" onclick="setSearchTab(&#39;buy&#39;)" class="px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
-                Buy
-              </button>
-              <button type="button" id="tab-rent" onclick="setSearchTab(&#39;rent&#39;)" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
-                Rent
-              </button>
-            </div>
-
-            <!-- Search Inputs Grid -->
-            <form action="../properties/Properties.html" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-end">
-              <label class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Location</span>
-                <select class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-                  <option value>All Naivasha Areas</option>
-                  <option value="milimani">Milimani</option>
-                  <option value="lakeview">Lakeview</option>
-                  <option value="kayole">Kayole</option>
-                  <option value="karagita">Karagita</option>
-                  <option value="kinungi">Kinungi</option>
-                </select>
-              </label>
-
-              <label class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Property Type</span>
-                <select class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-                  <option value>All Types</option>
-                  <option value="houses">Houses &amp; Villas</option>
-                  <option value="apartments">Apartments</option>
-                  <option value="plots">Plots &amp; Land</option>
-                  <option value="commercial">Commercial</option>
-                </select>
-              </label>
-
-              <label class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Price Range (KES)</span>
-                <select class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-                  <option value>Any Budget</option>
-                  <option value="under-5m">Under KES 5,000,000</option>
-                  <option value="5m-15m">KES 5M – 15M</option>
-                  <option value="15m-30m">KES 15M – 30M</option>
-                  <option value="above-30m">KES 30M+</option>
-                </select>
-              </label>
-
-              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
-                <span data-design-text-token="label-lg">Search Properties</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured Properties Grid -->
-      <section class="py-section bg-light-surface-dim">
-        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green" data-design-text-token="headline-lg">
-                Featured Naivasha Properties
-              </h2>
-              <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
-                Handpicked homes and investment opportunities with verified title deeds.
-              </p>
-            </div>
-            <a href="../properties/Properties.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-deep-crimson hover:underline" data-design-text-token="label-lg">
-              <span>Explore All Listings</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-            </a>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <!-- Property Card 1 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-              <div class="relative h-56 bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrALfU1fupEvaRHndnAEWl0jJFaC5OVyntXql8zaY0C6vO81IVUM5h6goPYZRdiN6Jz82TjrXOB6kQcamqEmN2IOTcGF8DRTPa6XcEORlHqHcSS1kruyNiD9QnZ_VG1w_wJdzA08wYn3mM1eBGC6GKsJshbypOpvMIeK4A5APqEnNGg0e51uH96HVYn4wqhjrAaqyThJPm926ajr_Z1OnOVx0p0yFqJh3fuBUCR-IH-zdKF1zCkj-erv7HaI8rYy" alt="Milimani Ridge 4-Bedroom Villa" class="w-full h-full object-cover">
-                <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                  <span data-design-text-token="label-sm">FOR SALE</span>
-                </span>
-              </div>
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                <header class="flex flex-col gap-gutter-xs">
-                  <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 14,500,000</p>
-                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Milimani Acacia Villa</h3>
-                  <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                    <span>Milimani, Naivasha</span>
-                  </p>
-                </header>
-                <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 4 Beds</span>
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 3 Baths</span>
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span> 0.5 Acre</span>
-                </div>
-                <footer class="pt-gutter-sm mt-auto">
-                  <a href="../properties/Properties.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-                    <span data-design-text-token="label-lg">View Details</span>
-                  </a>
-                </footer>
-              </div>
-            </article>
-
-            <!-- Property Card 2 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-              <div class="relative h-56 bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-XcVbB1MWhnmcQKAqd22CpMErA0on-d1AMhEG6JI5DTJ_Tms5Hm6N6oksEMCUAKm4ivFIrkHN9T1N3aPheHbneLTHzPpKj42OZb4HN1GFY_I8g6Dud_550atm1ayVbUCIZO8sZTulWfa-q5O7vdbaCk_xCK4oZNaTla2yqAdKCxxdqRWX3ZRCkBv05JiFcy67outt1XKTwqKf58P7XL1u3k-JBcu2RFbg7y-C4_V8x6nJ93yS3KL9fOtqdyk" alt="Lakeview Crescent Bungalow" class="w-full h-full object-cover">
-                <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                  <span data-design-text-token="label-sm">FOR RENT</span>
-                </span>
-              </div>
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                <header class="flex flex-col gap-gutter-xs">
-                  <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 85,000 / mo</p>
-                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Lakeview Veranda Bungalow</h3>
-                  <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                    <span>Lakeview Estate, Naivasha</span>
-                  </p>
-                </header>
-                <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 3 Beds</span>
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 2 Baths</span>
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span> 0.25 Acre</span>
-                </div>
-                <footer class="pt-gutter-sm mt-auto">
-                  <a href="../properties/Properties.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-                    <span data-design-text-token="label-lg">View Details</span>
-                  </a>
-                </footer>
-              </div>
-            </article>
-
-            <!-- Property Card 3 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-              <div class="relative h-56 bg-light-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4YSQ2zJ8T3ekdlebhm1g91XN2tFvU0MePeZ7cRec4LhFwX5312nfdCL6HC_kw-PbQCeCtgtm7uGUNgXhKpw9Mqi2wWryYTn1cBmTy7b5mwWhxPF9WrYsCsX0DmligqDeHgdBwgMMJTpgkXFBDtlkFbm49BxaDe87T4ckH4riUaBYM73p449Oc3O4YaG9jT3h0oHAT5_N--Xjc6nwvFW0qbXyaWibxDlpSh149wgQPQZ1imOaLtBZTV1wbSyRasJBP" alt="Kayole Court Modern Apartments" class="w-full h-full object-cover">
-                <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm">
-                  <span data-design-text-token="label-sm">FOR RENT</span>
-                </span>
-              </div>
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                <header class="flex flex-col gap-gutter-xs">
-                  <p class="font-title text-title-lg text-forest-green tabular-nums" data-design-text-token="title-lg">KES 42,000 / mo</p>
-                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kayole Green Apartments</h3>
-                  <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                    <span>Kayole, Naivasha</span>
-                  </p>
-                </header>
-                <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 2 Beds</span>
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 2 Baths</span>
-                  <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span> 1 Bay</span>
-                </div>
-                <footer class="pt-gutter-sm mt-auto">
-                  <a href="../properties/Properties.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-                    <span data-design-text-token="label-lg">View Details</span>
-                  </a>
-                </footer>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Trust Section -->
-      <section class="py-section bg-light-surface">
-        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
-          <div class="max-w-2xl flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green" data-design-text-token="headline-lg">
-              Why Families &amp; Investors Trust Jotemo
-            </h2>
-            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
-              Local accountability from initial viewing to title transfer and ongoing tenancy care.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-              <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Verified Titles</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Every parcel and residence undergoes official Nakuru County land registry searches and clean encumbrance checks before listing.
-              </p>
-            </article>
-
-            <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-              <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">explore</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Expert Naivasha Guidance</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Over a decade of neighbourhood insight across Milimani, Lakeview, Karagita, and Kinungi for fair valuations and growth corridors.
-              </p>
-            </article>
-
-            <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-              <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">real_estate_agent</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Seamless Management</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                End-to-end tenant vetting, M-Pesa &amp; bank rent reconciliation, lease renewals, and timely maintenance reporting for landlords.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Testimonials Carousel Section -->
-      <section class="py-section bg-light-surface-dim border-t border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
-          <div class="flex items-center justify-between gap-gutter-md">
-            <div>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green" data-design-text-token="headline-lg">
-                Client Stories
-              </h2>
-              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-                Hear from homeowners and diaspora landlords who work with Jotemo Agencies.
-              </p>
-            </div>
-            <div class="flex items-center gap-gutter-sm">
-              <button type="button" onclick="rotateTestimonial(-1)" aria-label="Previous testimonial" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
-              </button>
-              <button type="button" onclick="rotateTestimonial(1)" aria-label="Next testimonial" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
-              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
-                &#34;Jotemo handled our Milimani title transfer with complete transparency. Their team walked us through every Nakuru registry step without a single hidden fee.&#34;
-              </p>
-              <div class="pt-gutter-sm border-t border-light-outline-variant">
-                <p class="font-title text-title-md text-forest-green" data-design-text-token="title-md">Grace Mwangi</p>
-                <p class="font-label text-label-sm text-deep-crimson" data-design-text-token="label-sm">Homeowner, Milimani</p>
-              </div>
-            </article>
-
-            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
-              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
-                &#34;I manage 12 rental units in Kayole from Nairobi. Monthly rent statements arrive on the 5th like clockwork, and occupancy has stayed above 95%.&#34;
-              </p>
-              <div class="pt-gutter-sm border-t border-light-outline-variant">
-                <p class="font-title text-title-md text-forest-green" data-design-text-token="title-md">David Kiprop</p>
-                <p class="font-label text-label-sm text-deep-crimson" data-design-text-token="label-sm">Property Investor, Kayole</p>
-              </div>
-            </article>
-
-            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
-              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
-                &#34;Finding a quiet lakeside bungalow for our family took just two viewings. The agent knew every detail about water, security, and school routes.&#34;
-              </p>
-              <div class="pt-gutter-sm border-t border-light-outline-variant">
-                <p class="font-title text-title-md text-forest-green" data-design-text-token="title-md">Peter Njoroge</p>
-                <p class="font-label text-label-sm text-deep-crimson" data-design-text-token="label-sm">Tenant, Lakeview</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Multi-Column Deep Forest Green Footer -->
-    <footer class="bg-forest-green text-on-forest-green border-t-4 border-deep-crimson">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
-        <div class="flex flex-col gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <div class="w-9 h-9 rounded bg-light-surface flex items-center justify-center">
-              <span class="material-symbols-outlined text-forest-green text-title-lg" aria-hidden="true">roofing</span>
-            </div>
-            <span class="font-headline text-headline-sm text-on-forest-green" data-design-text-token="headline-sm">Jotemo Agencies</span>
-          </div>
-          <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">
-            Naivasha&#39;s trusted partner for residential sales, land acquisition, and professional property management.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider" data-design-text-token="label-lg">Navigation</h4>
-          <a href="../home/Home.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">Home</a>
-          <a href="../properties/Properties.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">Properties</a>
-          <a href="../about/About.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">About Us</a>
-          <a href="../contacts/Contacts.html" class="font-body text-body-md text-light-primary-container hover:text-on-forest-green" data-design-text-token="body-md">Contacts</a>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider" data-design-text-token="label-lg">Naivasha Office</h4>
-          <p class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">Kenyatta Avenue, Naivasha Town, Nakuru County</p>
-          <p class="font-body text-body-md text-light-primary-container tabular-nums" data-design-text-token="body-md">+254 712 345 678</p>
-          <p class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">info@jotemoagencies.co.ke</p>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <h4 class="font-label text-label-lg text-on-forest-green uppercase tracking-wider" data-design-text-token="label-lg">Connect</h4>
-          <div class="flex items-center gap-gutter-sm">
-            <a href="#facebook" class="px-gutter-md py-gutter-xs rounded bg-deep-crimson text-on-deep-crimson font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Facebook</a>
-            <a href="#instagram" class="px-gutter-md py-gutter-xs rounded bg-deep-crimson text-on-deep-crimson font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Instagram</a>
-            <a href="#whatsapp" class="px-gutter-md py-gutter-xs rounded bg-vivid-green text-on-vivid-green font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">WhatsApp</a>
-          </div>
-          <p class="font-label text-label-sm text-light-primary-container pt-gutter-sm" data-design-text-token="label-sm">
-            Mon – Sat: 8:00 AM – 5:30 PM EAT
-          </p>
-        </div>
-      </div>
-      <div class="border-t border-light-primary-container/20 py-gutter-md text-center">
-        <p class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">
-          © 2026 Jotemo Agencies Ltd. Licensed Estate Agents, Naivasha, Kenya.
+    <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin w-full flex flex-col items-center text-center gap-gutter-xl">
+      <div class="max-w-3xl flex flex-col items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold uppercase tracking-wider">
+          Trusted in Nakuru County Since 2012
+        </span>
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-forest-green text-balance">
+          Find Your Home in Naivasha
+        </h1>
+        <p class="font-body text-body-lg text-light-primary-container max-w-2xl text-pretty">
+          Verified residential homes, lakeside villas, prime plots, and managed rentals across Milimani, Lakeview, Kayole, Karagita, and Kinungi.
         </p>
       </div>
-    </footer>
 
-  </div>
+      <!-- Overlay Search Bar -->
+      <div class="w-full max-w-5xl bg-light-surface rounded-md shadow-xl p-gutter-md sm:p-gutter-lg border border-light-outline-variant text-left">
+        <!-- Search Tabs -->
+        <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md mb-gutter-md">
+          <button type="button" id="tab-buy" onclick="setSearchTab('buy')" class="px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold transition-colors duration-150">
+            Buy
+          </button>
+          <button type="button" id="tab-rent" onclick="setSearchTab('rent')" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg font-bold transition-colors duration-150">
+            Rent
+          </button>
+        </div>
 
-  <script>
-    function setSearchTab(tab) {
-      const buyBtn = document.getElementById('tab-buy');
-      const rentBtn = document.getElementById('tab-rent');
-      if (tab === 'buy') {
-        buyBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg transition-colors duration-state-change';
-        rentBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg transition-colors duration-state-change';
-      } else {
-        rentBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg transition-colors duration-state-change';
-        buyBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg transition-colors duration-state-change';
-      }
+        <!-- Search Inputs Grid -->
+        <form action="{% url 'properties' %}" method="get" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant font-bold uppercase">Location</span>
+            <select name="location" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+              <option value="">All Naivasha Areas</option>
+              <option value="milimani">Milimani</option>
+              <option value="lakeview">Lakeview</option>
+              <option value="kayole">Kayole</option>
+              <option value="karagita">Karagita</option>
+              <option value="kinungi">Kinungi</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant font-bold uppercase">Property Type</span>
+            <select name="type" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+              <option value="">All Types</option>
+              <option value="houses">Houses &amp; Villas</option>
+              <option value="apartments">Apartments</option>
+              <option value="plots">Plots &amp; Land</option>
+              <option value="commercial">Commercial</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant font-bold uppercase">Price Range (KES)</span>
+            <select name="price" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+              <option value="">Any Budget</option>
+              <option value="under-5m">Under KES 5,000,000</option>
+              <option value="5m-15m">KES 5M – 15M</option>
+              <option value="15m-30m">KES 15M – 30M</option>
+              <option value="above-30m">KES 30M+</option>
+            </select>
+          </label>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90 transition-opacity duration-150">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span>Search Properties</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties Grid -->
+  <section class="py-section bg-light-surface-dim">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green">
+            Featured Naivasha Properties
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant">
+            Handpicked homes and investment opportunities with verified title deeds.
+          </p>
+        </div>
+        <a href="{% url 'properties' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg font-bold text-deep-crimson hover:underline">
+          <span>Explore All Listings</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Property Card 1 -->
+        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+          <div class="relative h-56 bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrALfU1fupEvaRHndnAEWl0jJFaC5OVyntXql8zaY0C6vO81IVUM5h6goPYZRdiN6Jz82TjrXOB6kQcamqEmN2IOTcGF8DRTPa6XcEORlHqHcSS1kruyNiD9QnZ_VG1w_wJdzA08wYn3mM1eBGC6GKsJshbypOpvMIeK4A5APqEnNGg0e51uH96HVYn4wqhjrAaqyThJPm926ajr_Z1OnOVx0p0yFqJh3fuBUCR-IH-zdKF1zCkj-erv7HaI8rYy" alt="Milimani Ridge 4-Bedroom Villa" class="w-full h-full object-cover">
+            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+              FOR SALE
+            </span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 14,500,000</p>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Milimani Acacia Villa</h3>
+              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+                <span>Milimani, Naivasha</span>
+              </p>
+            </header>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 4 Beds</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 3 Baths</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span> 0.5 Acre</span>
+            </div>
+            <footer class="pt-gutter-sm mt-auto">
+              <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
+                View Details
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Property Card 2 -->
+        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+          <div class="relative h-56 bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-XcVbB1MWhnmcQKAqd22CpMErA0on-d1AMhEG6JI5DTJ_Tms5Hm6N6oksEMCUAKm4ivFIrkHN9T1N3aPheHbneLTHzPpKj42OZb4HN1GFY_I8g6Dud_550atm1ayVbUCIZO8sZTulWfa-q5O7vdbaCk_xCK4oZNaTla2yqAdKCxxdqRWX3ZRCkBv05JiFcy67outt1XKTwqKf58P7XL1u3k-JBcu2RFbg7y-C4_V8x6nJ93yS3KL9fOtqdyk" alt="Lakeview Crescent Bungalow" class="w-full h-full object-cover">
+            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+              FOR RENT
+            </span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 85,000 / mo</p>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Lakeview Veranda Bungalow</h3>
+              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+                <span>Lakeview Estate, Naivasha</span>
+              </p>
+            </header>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 3 Beds</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 2 Baths</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span> 0.25 Acre</span>
+            </div>
+            <footer class="pt-gutter-sm mt-auto">
+              <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
+                View Details
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Property Card 3 -->
+        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+          <div class="relative h-56 bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4YSQ2zJ8T3ekdlebhm1g91XN2tFvU0MePeZ7cRec4LhFwX5312nfdCL6HC_kw-PbQCeCtgtm7uGUNgXhKpw9Mqi2wWryYTn1cBmTy7b5mwWhxPF9WrYsCsX0DmligqDeHgdBwgMMJTpgkXFBDtlkFbm49BxaDe87T4ckH4riUaBYM73p449Oc3O4YaG9jT3h0oHAT5_N--Xjc6nwvFW0qbXyaWibxDlpSh149wgQPQZ1imOaLtBZTV1wbSyRasJBP" alt="Kayole Court Modern Apartments" class="w-full h-full object-cover">
+            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
+              FOR RENT
+            </span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 42,000 / mo</p>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Kayole Green Apartments</h3>
+              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+                <span>Kayole, Naivasha</span>
+              </p>
+            </header>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 2 Beds</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 2 Baths</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span> 1 Bay</span>
+            </div>
+            <footer class="pt-gutter-sm mt-auto">
+              <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
+                View Details
+              </a>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="py-section bg-light-surface">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green">
+          Why Families &amp; Investors Trust Jotemo
+        </h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Local accountability from initial viewing to title transfer and ongoing tenancy care.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-forest-green">Verified Titles</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Every parcel and residence undergoes official Nakuru County land registry searches and clean encumbrance checks before listing.
+          </p>
+        </article>
+
+        <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">explore</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-forest-green">Expert Naivasha Guidance</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Over a decade of neighbourhood insight across Milimani, Lakeview, Karagita, and Kinungi for fair valuations and growth corridors.
+          </p>
+        </article>
+
+        <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+          <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">real_estate_agent</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-forest-green">Seamless Management</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            End-to-end tenant vetting, M-Pesa &amp; bank rent reconciliation, lease renewals, and timely maintenance reporting for landlords.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-section bg-light-surface-dim border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green">
+            Client Stories
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Hear from homeowners and diaspora landlords who work with Jotemo Agencies.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="rotateTestimonial(-1)" aria-label="Previous testimonial" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-150">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" onclick="rotateTestimonial(1)" aria-label="Next testimonial" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-150">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <p class="font-body text-body-md text-light-on-surface text-pretty">
+            "Jotemo handled our Milimani title transfer with complete transparency. Their team walked us through every Nakuru registry step without a single hidden fee."
+          </p>
+          <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <p class="font-title text-title-md font-bold text-forest-green">Grace Mwangi</p>
+            <p class="font-label text-label-sm font-bold text-deep-crimson">Homeowner, Milimani</p>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <p class="font-body text-body-md text-light-on-surface text-pretty">
+            "I manage 12 rental units in Kayole from Nairobi. Monthly rent statements arrive on the 5th like clockwork, and occupancy has stayed above 95%."
+          </p>
+          <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <p class="font-title text-title-md font-bold text-forest-green">David Kiprop</p>
+            <p class="font-label text-label-sm font-bold text-deep-crimson">Property Investor, Kayole</p>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <p class="font-body text-body-md text-light-on-surface text-pretty">
+            "Finding a quiet lakeside bungalow for our family took just two viewings. The agent knew every detail about water, security, and school routes."
+          </p>
+          <div class="pt-gutter-sm border-t border-light-outline-variant">
+            <p class="font-title text-title-md font-bold text-forest-green">Peter Njoroge</p>
+            <p class="font-label text-label-sm font-bold text-deep-crimson">Tenant, Lakeview</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function setSearchTab(tab) {
+    const buyBtn = document.getElementById('tab-buy');
+    const rentBtn = document.getElementById('tab-rent');
+    if (tab === 'buy') {
+      buyBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold transition-colors duration-150';
+      rentBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg font-bold transition-colors duration-150';
+    } else {
+      rentBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold transition-colors duration-150';
+      buyBtn.className = 'px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg font-bold transition-colors duration-150';
     }
-    function rotateTestimonial(dir) {
-      // Visual feedback hook for testimonial carousel controls
-    }
-  </script>
-
-
-</body></html>
+  }
+  function rotateTestimonial(dir) {
+    // Visual feedback hook for testimonial carousel controls
+  }
+</script>
+{% endblock %}
