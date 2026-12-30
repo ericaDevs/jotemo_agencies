@@ -69,12 +69,6 @@ def _send_rent_due_email(tenant):
 
 
 def login_view(request):
-    if request.user.is_authenticated:
-        if is_admin_user(request.user):
-            return redirect('admin_dashboard')
-        if is_agent_user(request.user):
-            return redirect('agent_dashboard')
-
     if request.method == 'POST':
         identifier = request.POST.get('username', '').strip()
         password = request.POST.get('password', '')
@@ -95,9 +89,11 @@ def login_view(request):
                 return render(request, 'auth/login.html')
 
             if is_admin_user(user):
+                request._session_cookie_name = 'admin_sessionid'
                 login(request, user)
                 return redirect('admin_dashboard')
             elif is_agent_user(user):
+                request._session_cookie_name = 'agent_sessionid'
                 login(request, user)
                 return redirect('agent_dashboard')
             else:
@@ -110,6 +106,11 @@ def login_view(request):
 
 
 def logout_view(request):
+    role = request.GET.get('role')
+    if role == 'agent':
+        request._session_cookie_name = 'agent_sessionid'
+    elif role == 'admin':
+        request._session_cookie_name = 'admin_sessionid'
     logout(request)
     messages.success(request, 'You have been signed out.')
     return redirect('login')
