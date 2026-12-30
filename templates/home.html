@@ -6,52 +6,54 @@
 {% block content %}
 <main class="flex-1">
   <!-- Hero Section -->
-  <section class="relative min-h-[520px] md:min-h-[560px] flex items-center py-section">
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnJhj8bqnrrlTg92kkjCPoX0R59Hf0WdyBAPD1O7r6EI8ZsyqYSU9Ga6KkMNKRF2Vo1jT2lMI8ebPul19Llwpa5QrVuJIamAkdaPJDI7KbuxqxGrHZLNicv-ye3TD75epp7qrQBYIIkkb8gDHurEDtrBd1uyR0eG3eeizy6uuCA_i7NiJdLm2D6GNkvjQG2acFQiuQKef_3AzGe1dFuJc2LXFCt2SSxAlRnDUi7qcQXj3du4mISx7l" alt="Modern residential villa overlooking Lake Naivasha with acacia trees" class="absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-forest-green/75"></div>
+  <section class="relative min-h-[580px] lg:min-h-[640px] flex items-center py-section overflow-hidden">
+    <img src="{% static 'images/hero_section_image.jpeg' %}" alt="Modern residential home in Naivasha" class="absolute inset-0 w-full h-full object-cover object-center">
+    <!-- Soft left-to-right gradient scrim for crisp text legibility -->
+    <div class="absolute inset-0 bg-gradient-to-r from-pure-white/95 via-pure-white/80 to-pure-white/20"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin w-full flex flex-col items-center text-center gap-gutter-xl">
-      <div class="max-w-3xl flex flex-col items-center gap-gutter-md">
-        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold uppercase tracking-wider">
+    <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Left Column: Headline, Copy & CTAs -->
+      <div class="lg:col-span-7 flex flex-col items-start text-left gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold uppercase tracking-wider shadow-sm">
           Trusted in Nakuru County Since 2012
         </span>
-        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-forest-green text-balance">
-          Find Your Home in Naivasha
+        <h1 class="font-headline text-display-lg-mobile sm:text-display-lg lg:text-[64px] lg:leading-[1.05] text-charcoal text-balance">
+          Find Your<br>Dream Home<br>Today
         </h1>
-        <p class="font-body text-body-lg text-light-primary-container max-w-2xl text-pretty">
-          Verified residential homes, lakeside villas, prime plots, and managed rentals across Milimani, Lakeview, Kayole, Karagita, and Kinungi.
+        <p class="font-body text-body-lg text-charcoal/85 max-w-xl text-pretty">
+          Verified real estate solutions helping families and investors discover lakeside villas, apartments, and prime plots across Naivasha.
         </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a href="{% url 'properties' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold shadow-md hover:opacity-90 transition-opacity duration-150">
+            <span>Browse Properties</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="{% url 'contacts' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-pure-white text-forest-green border border-light-outline-variant font-label text-label-lg font-bold shadow-md hover:bg-light-primary-container transition-colors duration-150">
+            <span>Schedule Visit</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+          </a>
+        </div>
       </div>
 
-      <!-- Overlay Search Bar -->
-      <div class="w-full max-w-5xl bg-light-surface rounded-md shadow-xl p-gutter-md sm:p-gutter-lg border border-light-outline-variant text-left">
-        <!-- Search Tabs -->
-        <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-md mb-gutter-md">
-          <button type="button" id="tab-buy" onclick="setSearchTab('buy')" class="px-gutter-lg py-gutter-xs rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold transition-colors duration-150">
-            Buy
-          </button>
-          <button type="button" id="tab-rent" onclick="setSearchTab('rent')" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-dim text-light-on-surface-variant hover:text-forest-green font-label text-label-lg font-bold transition-colors duration-150">
-            Rent
-          </button>
-        </div>
+      <!-- Right Column: Floating Search Card -->
+      <div class="lg:col-span-5 w-full max-w-md lg:ml-auto bg-pure-white rounded-lg shadow-2xl p-gutter-lg border border-light-outline-variant">
+        <h2 class="font-title text-title-lg font-bold text-charcoal mb-gutter-md">
+          Find Your Perfect Property
+        </h2>
 
-        <!-- Search Inputs Grid -->
-        <form action="{% url 'properties' %}" method="get" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter-md items-end">
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface-variant font-bold uppercase">Location</span>
-            <select name="location" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-              <option value="">All Naivasha Areas</option>
-              <option value="milimani">Milimani</option>
-              <option value="lakeview">Lakeview</option>
-              <option value="kayole">Kayole</option>
-              <option value="karagita">Karagita</option>
-              <option value="kinungi">Kinungi</option>
-            </select>
+        <form action="{% url 'properties' %}" method="get" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs focus-within:border-forest-green focus-within:ring-1 focus-within:ring-forest-green">
+            <span class="font-label text-label-sm font-bold text-charcoal">Location</span>
+            <div class="flex items-center gap-gutter-xs">
+              <input type="text" name="location" placeholder="Enter area or neighbourhood" class="w-full border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              <span class="material-symbols-outlined text-forest-green text-title-md shrink-0" aria-hidden="true">location_on</span>
+            </div>
           </label>
 
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface-variant font-bold uppercase">Property Type</span>
-            <select name="type" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+          <label class="flex flex-col gap-gutter-xs rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs focus-within:border-forest-green focus-within:ring-1 focus-within:ring-forest-green">
+            <span class="font-label text-label-sm font-bold text-charcoal">Property Type</span>
+            <select name="type" class="w-full border-0 p-0 text-body-md text-light-on-surface focus:ring-0 bg-transparent">
               <option value="">All Types</option>
               <option value="houses">Houses &amp; Villas</option>
               <option value="apartments">Apartments</option>
@@ -60,10 +62,10 @@
             </select>
           </label>
 
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface-variant font-bold uppercase">Price Range (KES)</span>
-            <select name="price" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-              <option value="">Any Budget</option>
+          <label class="flex flex-col gap-gutter-xs rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs focus-within:border-forest-green focus-within:ring-1 focus-within:ring-forest-green">
+            <span class="font-label text-label-sm font-bold text-charcoal">Price Range</span>
+            <select name="price" class="w-full border-0 p-0 text-body-md text-light-on-surface focus:ring-0 bg-transparent">
+              <option value="">Any Price</option>
               <option value="under-5m">Under KES 5,000,000</option>
               <option value="5m-15m">KES 5M – 15M</option>
               <option value="15m-30m">KES 15M – 30M</option>
@@ -71,8 +73,26 @@
             </select>
           </label>
 
-          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90 transition-opacity duration-150">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex items-center rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm focus-within:border-forest-green focus-within:ring-1 focus-within:ring-forest-green">
+              <select name="bedrooms" aria-label="Bedrooms" class="w-full border-0 p-0 text-body-md text-light-on-surface focus:ring-0 bg-transparent">
+                <option value="">Bedrooms</option>
+                <option value="1">1+ Bed</option>
+                <option value="2">2+ Beds</option>
+                <option value="3">3+ Beds</option>
+                <option value="4">4+ Beds</option>
+              </select>
+            </label>
+            <label class="flex items-center rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm focus-within:border-forest-green focus-within:ring-1 focus-within:ring-forest-green">
+              <select name="listing" aria-label="Listing Type" class="w-full border-0 p-0 text-body-md text-light-on-surface focus:ring-0 bg-transparent">
+                <option value="">Any</option>
+                <option value="sale">For Sale</option>
+                <option value="rent">For Rent</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-md hover:opacity-90 transition-opacity duration-150">
             <span>Search Properties</span>
           </button>
         </form>
