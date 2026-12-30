@@ -6,22 +6,19 @@
 {% block content %}
 <main class="flex-1">
   <!-- Hero Section -->
-  <section class="relative min-h-[580px] lg:min-h-[640px] flex items-center py-section overflow-hidden">
+  <section class="relative min-h-145 lg:min-h-[screen] flex items-center py-section md:px-12 overflow-hidden">
     <img src="{% static 'images/hero_section_image.jpeg' %}" alt="Modern residential home in Naivasha" class="absolute inset-0 w-full h-full object-cover object-center">
     <!-- Soft left-to-right gradient scrim for crisp text legibility -->
-    <div class="absolute inset-0 bg-gradient-to-r from-pure-white/95 via-pure-white/80 to-pure-white/20"></div>
+    <div class="absolute inset-0 bg-linear-to-r from-pure-white/95 via-pure-white/80 to-pure-white/20"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
       <!-- Left Column: Headline, Copy & CTAs -->
       <div class="lg:col-span-7 flex flex-col items-start text-left gap-gutter-md">
-        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold uppercase tracking-wider shadow-sm">
-          Trusted in Nakuru County Since 2012
-        </span>
-        <h1 class="font-headline text-display-lg-mobile sm:text-display-lg lg:text-[64px] lg:leading-[1.05] text-charcoal text-balance">
+        <h1 class="font-headline text-display-lg-mobile sm:text-display-lg lg:text-[72px] lg:leading-[1.05] text-charcoal text-balance">
           Find Your<br>Dream Home<br>Today
         </h1>
         <p class="font-body text-body-lg text-charcoal/85 max-w-xl text-pretty">
-          Verified real estate solutions helping families and investors discover lakeside villas, apartments, and prime plots across Naivasha.
+          Your trusted local partner for buying, renting, and investing in Naivasha. Explore our curated portfolio of residential homes, apartments, and titled land across Milimani, Lakeview, and Kayole.
         </p>
 
         <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -31,7 +28,6 @@
           </a>
           <a href="{% url 'contacts' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-pure-white text-forest-green border border-light-outline-variant font-label text-label-lg font-bold shadow-md hover:bg-light-primary-container transition-colors duration-150">
             <span>Schedule Visit</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
           </a>
         </div>
       </div>
@@ -122,18 +118,18 @@
         <!-- Property Card 1 -->
         <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
           <div class="relative h-56 bg-light-surface-container">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrALfU1fupEvaRHndnAEWl0jJFaC5OVyntXql8zaY0C6vO81IVUM5h6goPYZRdiN6Jz82TjrXOB6kQcamqEmN2IOTcGF8DRTPa6XcEORlHqHcSS1kruyNiD9QnZ_VG1w_wJdzA08wYn3mM1eBGC6GKsJshbypOpvMIeK4A5APqEnNGg0e51uH96HVYn4wqhjrAaqyThJPm926ajr_Z1OnOVx0p0yFqJh3fuBUCR-IH-zdKF1zCkj-erv7HaI8rYy" alt="Milimani Ridge 4-Bedroom Villa" class="w-full h-full object-cover">
+            <img src="{% static 'images/hero section.jpeg' %}" alt="nelfix" class="w-full h-full object-cover">
             <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-              FOR SALE
+              FOR RENT
             </span>
           </div>
           <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
             <header class="flex flex-col gap-gutter-xs">
               <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 14,500,000</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Milimani Acacia Villa</h3>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Nelfix Apartments</h3>
               <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
                 <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Milimani, Naivasha</span>
+                <span>Kayole, Naivasha</span>
               </p>
             </header>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
@@ -152,7 +148,7 @@
         <!-- Property Card 2 -->
         <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
           <div class="relative h-56 bg-light-surface-container">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-XcVbB1MWhnmcQKAqd22CpMErA0on-d1AMhEG6JI5DTJ_Tms5Hm6N6oksEMCUAKm4ivFIrkHN9T1N3aPheHbneLTHzPpKj42OZb4HN1GFY_I8g6Dud_550atm1ayVbUCIZO8sZTulWfa-q5O7vdbaCk_xCK4oZNaTla2yqAdKCxxdqRWX3ZRCkBv05JiFcy67outt1XKTwqKf58P7XL1u3k-JBcu2RFbg7y-C4_V8x6nJ93yS3KL9fOtqdyk" alt="Lakeview Crescent Bungalow" class="w-full h-full object-cover">
+            <img src="{% static 'images/lakes apartments.jpg' %}" alt="lakes" class="w-full h-full object-cover">
             <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
               FOR RENT
             </span>
@@ -160,10 +156,10 @@
           <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
             <header class="flex flex-col gap-gutter-xs">
               <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 85,000 / mo</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Lakeview Veranda Bungalow</h3>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">The Lake's apartment</h3>
               <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
                 <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-                <span>Lakeview Estate, Naivasha</span>
+                <span>Kayole, Naivasha</span>
               </p>
             </header>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
@@ -182,7 +178,7 @@
         <!-- Property Card 3 -->
         <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
           <div class="relative h-56 bg-light-surface-container">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4YSQ2zJ8T3ekdlebhm1g91XN2tFvU0MePeZ7cRec4LhFwX5312nfdCL6HC_kw-PbQCeCtgtm7uGUNgXhKpw9Mqi2wWryYTn1cBmTy7b5mwWhxPF9WrYsCsX0DmligqDeHgdBwgMMJTpgkXFBDtlkFbm49BxaDe87T4ckH4riUaBYM73p449Oc3O4YaG9jT3h0oHAT5_N--Xjc6nwvFW0qbXyaWibxDlpSh149wgQPQZ1imOaLtBZTV1wbSyRasJBP" alt="Kayole Court Modern Apartments" class="w-full h-full object-cover">
+            <img src="{% static 'images/new apartments.jpg' %}" alt="Kayole Court Modern Apartments" class="w-full h-full object-cover">
             <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
               FOR RENT
             </span>
