@@ -1,0 +1,79 @@
+{% extends 'agent/base.html' %}
+
+{% block title %}Inquiries — Jotemo Agent{% endblock %}
+{% block page_title %}Inquiries{% endblock %}
+{% block page_subtitle %}Respond to assigned client inquiries and update their status.{% endblock %}
+
+{% block content %}
+<!-- Metric Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Inquiries</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_inquiries }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">New</h2>
+    <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ new_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Assigned</h2>
+    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ assigned_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Resolved</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ resolved_count }}</p>
+  </article>
+</section>
+
+<!-- Inquiries Table -->
+<section class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+  <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+    <h2 class="font-headline text-headline-sm text-forest-green">Client Inquiries</h2>
+    <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_inquiries }} records</span>
+  </header>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-dim border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Client</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Property</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Message</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for inq in inquiries %}
+          <tr class="hover:bg-light-surface-dim">
+            <td class="px-gutter-lg py-gutter-md">
+              <p class="font-title text-title-md font-bold text-light-on-surface">{{ inq.full_name }}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">{{ inq.phone|default:inq.email|default:"—" }}</p>
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-forest-green font-bold">
+              {% if inq.property %}{{ inq.property.title }}{% else %}<span class="text-light-on-surface-variant font-normal">General</span>{% endif %}
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant max-w-md">
+              {{ inq.message }}
+            </td>
+            <td class="px-gutter-lg py-gutter-md">
+              <form method="post" action="{% url 'agent_update_inquiry_status' inq.id %}">
+                {% csrf_token %}
+                <select name="status" onchange="this.form.submit()" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1 text-label-sm font-bold focus:border-forest-green">
+                  {% for val, label in status_choices %}
+                    <option value="{{ val }}" {% if inq.status == val %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
+              No inquiries available yet.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

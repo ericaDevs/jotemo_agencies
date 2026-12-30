@@ -1,0 +1,71 @@
+{% extends 'agent/base.html' %}
+
+{% block title %}My Properties — Jotemo Agent{% endblock %}
+{% block page_title %}My Properties{% endblock %}
+{% block page_subtitle %}View assigned listings and update availability status.{% endblock %}
+
+{% block content %}
+<!-- Metric Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Assigned</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_properties }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Available</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ available_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Occupied</h2>
+    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ occupied_count }}</p>
+  </article>
+</section>
+
+<!-- Properties Table -->
+<section class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+  <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+    <h2 class="font-headline text-headline-sm text-forest-green">Assigned Properties</h2>
+    <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_properties }} records</span>
+  </header>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-dim border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Property</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Location</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Price (KES)</th>
+          <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Update Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for prop in properties %}
+          <tr class="hover:bg-light-surface-dim">
+            <td class="px-gutter-lg py-gutter-md">
+              <p class="font-title text-title-md font-bold text-light-on-surface">{{ prop.title }}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">{{ prop.property_type }} • {{ prop.listing_type }}</p>
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">{{ prop.location }}</td>
+            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ prop.price|floatformat:0 }}</td>
+            <td class="px-gutter-lg py-gutter-md">
+              <form method="post" action="{% url 'agent_update_property_status' prop.id %}">
+                {% csrf_token %}
+                <select name="status" onchange="this.form.submit()" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1 text-label-sm font-bold focus:border-forest-green">
+                  {% for val, label in status_choices %}
+                    <option value="{{ val }}" {% if prop.status == val %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
+              No properties assigned yet.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
