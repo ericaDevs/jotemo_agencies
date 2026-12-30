@@ -1,4 +1,5 @@
 {% extends 'dashboard/base.html' %}
+{% load static %}
 
 {% block title %}Inquiries — Jotemo Admin{% endblock %}
 {% block page_title %}Inquiries{% endblock %}
@@ -9,19 +10,19 @@
 <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
     <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Inquiries</h2>
-    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_inquiries }}</p>
+    <p id="metric-total" class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_inquiries }}</p>
   </article>
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
     <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">New</h2>
-    <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ new_count }}</p>
+    <p id="metric-new" class="font-headline text-headline-lg text-bright-red tabular-nums">{{ new_count }}</p>
   </article>
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
     <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Assigned</h2>
-    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ assigned_count }}</p>
+    <p id="metric-assigned" class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ assigned_count }}</p>
   </article>
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
     <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Resolved</h2>
-    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ resolved_count }}</p>
+    <p id="metric-resolved" class="font-headline text-headline-lg text-forest-green tabular-nums">{{ resolved_count }}</p>
   </article>
 </section>
 
@@ -29,7 +30,7 @@
 <section class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
   <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
     <h2 class="font-headline text-headline-sm text-forest-green">All Inquiries</h2>
-    <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_inquiries }} records</span>
+    <span id="inquiries-count" class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_inquiries }} records</span>
   </header>
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse">
@@ -42,45 +43,16 @@
           <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-light-outline-variant">
-        {% for inq in inquiries %}
-          <tr class="hover:bg-light-surface-dim">
-            <td class="px-gutter-lg py-gutter-md">
-              <p class="font-title text-title-md font-bold text-light-on-surface">{{ inq.full_name }}</p>
-              <p class="font-label text-label-sm text-light-on-surface-variant">{{ inq.phone|default:inq.email|default:"—" }}</p>
-            </td>
-            <td class="px-gutter-lg py-gutter-md text-body-md text-forest-green font-bold">
-              {% if inq.property %}{{ inq.property.title }}{% else %}<span class="text-light-on-surface-variant font-normal">General</span>{% endif %}
-            </td>
-            <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant max-w-md">
-              {{ inq.message }}
-            </td>
-            <td class="px-gutter-lg py-gutter-md">
-              <form method="post" action="{% url 'update_inquiry_status' inq.id %}">
-                {% csrf_token %}
-                <select name="status" onchange="this.form.submit()" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1 text-label-sm font-bold focus:border-forest-green">
-                  {% for val, label in status_choices %}
-                    <option value="{{ val }}" {% if inq.status == val %}selected{% endif %}>{{ label }}</option>
-                  {% endfor %}
-                </select>
-              </form>
-            </td>
-            <td class="px-gutter-lg py-gutter-md">
-              <form method="post" action="{% url 'delete_inquiry' inq.id %}" onsubmit="return confirm('Delete inquiry from {{ inq.full_name }}?');">
-                {% csrf_token %}
-                <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
-              </form>
-            </td>
-          </tr>
-        {% empty %}
-          <tr>
-            <td colspan="5" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
-              No inquiries found in the database yet.
-            </td>
-          </tr>
-        {% endfor %}
+      <tbody id="inquiries-tbody" data-api-url="{% url 'inquiries_api' %}" data-csrf-token="{{ csrf_token }}" class="divide-y divide-light-outline-variant">
+        <tr>
+          <td colspan="5" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
+            Loading inquiries...
+          </td>
+        </tr>
       </tbody>
     </table>
   </div>
 </section>
+
+<script src="{% static 'js/contacts.js' %}"></script>
 {% endblock %}

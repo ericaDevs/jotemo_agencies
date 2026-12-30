@@ -26,28 +26,39 @@
         <p class="font-body text-body-md text-light-secondary-container">Our Naivasha consultants respond within 2 business hours.</p>
       </header>
 
-      <form class="p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md flex-1">
+      <form method="post" action="{% url 'contacts' %}" class="p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md flex-1">
         {% csrf_token %}
+
+        {% if messages %}
+          <div class="flex flex-col gap-gutter-xs">
+            {% for message in messages %}
+              <div class="px-gutter-md py-gutter-sm rounded text-body-md border {% if message.tags == 'error' %}bg-light-error-container text-light-on-error-container border-bright-red{% else %}bg-light-success-container text-light-on-success-container border-vivid-green{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
         <label class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-lg font-bold text-light-on-surface">Full Name</span>
-          <input type="text" placeholder="e.g. Wanjiku Kamau" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+          <span class="font-label text-label-lg font-bold text-light-on-surface">Full Name *</span>
+          <input type="text" name="full_name" required value="{{ form_data.full_name|default:'' }}" placeholder="e.g. Wanjiku Kamau" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
         </label>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-lg font-bold text-light-on-surface">Email Address</span>
-            <input type="email" placeholder="wanjiku@example.co.ke" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            <input type="email" name="email" value="{{ form_data.email|default:'' }}" placeholder="wanjiku@example.co.ke" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
           </label>
 
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-lg font-bold text-light-on-surface">Phone / WhatsApp</span>
-            <input type="tel" placeholder="+254 712 345 678" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            <input type="tel" name="phone" value="{{ form_data.phone|default:'' }}" placeholder="+254 712 345 678" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
           </label>
         </div>
 
         <label class="flex flex-col gap-gutter-xs flex-1">
-          <span class="font-label text-label-lg font-bold text-light-on-surface">Message</span>
-          <textarea rows="5" placeholder="Tell us which property or neighbourhood in Naivasha you are interested in..." class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green"></textarea>
+          <span class="font-label text-label-lg font-bold text-light-on-surface">Message *</span>
+          <textarea name="message" required rows="5" placeholder="Tell us which property or neighbourhood in Naivasha you are interested in..." class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">{{ form_data.message|default:'' }}</textarea>
         </label>
 
         <div class="pt-gutter-sm">
