@@ -1,22 +1,133 @@
-@import url("https://fonts.googleapis.com/css2?family=Clarity+City&family=Fanwood+Text&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fanwood+Text&family=Lato:wght@400;700&family=Source+Code+Pro:wght@600&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Clarity City", sans-serif;
+  /* Brand Colors */
+  --color-forest-green: #14532D;
+  --color-on-forest-green: #FFFFFF;
+  --color-deep-crimson: #8B0000;
+  --color-on-deep-crimson: #FFFFFF;
+  --color-vivid-green: #22C55E;
+  --color-on-vivid-green: #002109;
+  --color-bright-red: #DC2626;
+  --color-on-bright-red: #FFFFFF;
+  --color-pure-white: #FFFFFF;
+  --color-soft-off-white: #F8FAF9;
+  --color-charcoal: #1E293B;
+
+  /* Semantic Light Palette */
+  --color-light-primary: #14532D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EAF3E8;
+  --color-light-on-primary-container: #00210D;
+  --color-light-secondary: #8B0000;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFEDEA;
+  --color-light-on-secondary-container: #410000;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #F8FAF9;
+  --color-light-surface-container-low: #F8FAF9;
+  --color-light-surface-container: #EAF3E8;
+  --color-light-surface-container-high: #DCE5DA;
+  --color-light-on-surface: #1E293B;
+  --color-light-on-surface-variant: #545F73;
+  --color-light-outline: #8691A7;
+  --color-light-outline-variant: #DCE5DA;
+  --color-light-success: #22C55E;
+  --color-light-on-success: #002109;
+  --color-light-success-container: #C5FFC9;
+  --color-light-on-success-container: #003915;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Typography */
+  --font-display: "Fanwood Text", serif;
+  --font-headline: "Fanwood Text", serif;
   --font-heading: "Fanwood Text", serif;
+  --font-title: "Lato", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-sans: "Lato", sans-serif;
+  --font-label: "Lato", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* Font Sizes */
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 58px;
+  --text-display-lg--letter-spacing: 0.4px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: 0.2px;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: 0.3px;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0.2px;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: 0.2px;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: 0.15px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
 }
 
 @layer base {
   body {
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-heading);
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
   }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }
