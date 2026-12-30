@@ -206,6 +206,48 @@ def manage_properties(request):
 
 
 @login_required(login_url='login')
+def edit_property(request, property_id):
+    if not is_admin_user(request.user):
+        messages.error(request, 'Admin access is required.')
+        return redirect('agent_dashboard')
+
+    prop = get_object_or_404(Property, pk=property_id)
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        location = request.POST.get('location', prop.location)
+        property_type = request.POST.get('property_type', prop.property_type)
+        listing_type = request.POST.get('listing_type', prop.listing_type)
+        price_raw = request.POST.get('price', str(prop.price)).strip()
+        status = request.POST.get('status', prop.status)
+        bedrooms = int(request.POST.get('bedrooms') or 0)
+        bathrooms = int(request.POST.get('bathrooms') or 0)
+        size_label = request.POST.get('size_label', '').strip()
+        caretaker_id = request.POST.get('assigned_caretaker') or None
+
+        try:
+            price = Decimal(price_raw)
+        except InvalidOperation:
+            price = prop.price
+
+        if not title:
+            messages.error(request, 'Property title is required.')
+        else:
+            prop.title = title
+            prop.location = location
+            prop.property_type = property_type
+            prop.listing_type = listing_type
+            prop.price = price
+            prop.status = status
+            prop.bedrooms = bedrooms
+            prop.bathrooms = bathrooms
+            prop.size_label = size_label
+            prop.assigned_caretaker = User.objects.filter(pk=caretaker_id).first() if caretaker_id else None
+            prop.save()
+            messages.success(request, f'Property "{title}" updated successfully.')
+    return redirect('manage_properties')
+
+
+@login_required(login_url='login')
 def delete_property(request, property_id):
     if not is_admin_user(request.user):
         messages.error(request, 'Admin access is required.')

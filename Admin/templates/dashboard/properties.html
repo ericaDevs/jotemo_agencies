@@ -67,10 +67,30 @@
               {% if prop.assigned_caretaker %}{{ prop.assigned_caretaker.get_full_name|default:prop.assigned_caretaker.username }}{% else %}—{% endif %}
             </td>
             <td class="px-gutter-lg py-gutter-md">
-              <form method="post" action="{% url 'delete_property' prop.id %}" onsubmit="return confirm('Delete property {{ prop.title }}?');">
-                {% csrf_token %}
-                <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
-              </form>
+              <div class="flex items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  onclick="openEditPropertyModal(this)"
+                  data-id="{{ prop.id }}"
+                  data-title="{{ prop.title }}"
+                  data-location="{{ prop.location }}"
+                  data-property-type="{{ prop.property_type }}"
+                  data-listing-type="{{ prop.listing_type }}"
+                  data-status="{{ prop.status }}"
+                  data-price="{{ prop.price|floatformat:2 }}"
+                  data-bedrooms="{{ prop.bedrooms }}"
+                  data-bathrooms="{{ prop.bathrooms }}"
+                  data-size-label="{{ prop.size_label }}"
+                  data-caretaker="{{ prop.assigned_caretaker_id|default:'' }}"
+                  class="font-label text-label-sm font-bold text-forest-green hover:underline"
+                >
+                  Edit
+                </button>
+                <form method="post" action="{% url 'delete_property' prop.id %}" onsubmit="return confirm('Delete property {{ prop.title|escapejs }}?');">
+                  {% csrf_token %}
+                  <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
+                </form>
+              </div>
             </td>
           </tr>
         {% empty %}
@@ -169,9 +189,113 @@
   </div>
 </div>
 
+<!-- Centered Edit Property Modal -->
+<div id="edit-property-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-gutter-md" onclick="if(event.target===this) closeModal('edit-property-modal')">
+  <div class="w-full max-w-lg bg-light-surface border border-light-outline-variant rounded-md shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+    <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-md border-b-4 border-deep-crimson flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-headline-sm text-on-forest-green">Edit Property</h2>
+        <p class="font-body text-body-md text-light-primary-container">Update property details.</p>
+      </div>
+      <button type="button" onclick="closeModal('edit-property-modal')" aria-label="Close modal" class="w-9 h-9 rounded hover:bg-on-forest-green/10 flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="edit-property-form" method="post" action="" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+      {% csrf_token %}
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Title *</span>
+        <input type="text" id="edit-title" name="title" required class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Location</span>
+          <select id="edit-location" name="location" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in locations %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Type</span>
+          <select id="edit-property-type" name="property_type" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in property_types %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Listing</span>
+          <select id="edit-listing-type" name="listing_type" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in listing_types %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Status</span>
+          <select id="edit-status" name="status" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Price (KES) *</span>
+        <input type="number" id="edit-price" name="price" required min="0" step="0.01" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      </label>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Beds</span>
+          <input type="number" id="edit-bedrooms" name="bedrooms" min="0" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Baths</span>
+          <input type="number" id="edit-bathrooms" name="bathrooms" min="0" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Size</span>
+          <input type="text" id="edit-size-label" name="size_label" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker</span>
+        <select id="edit-caretaker" name="assigned_caretaker" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          <option value="">— Unassigned —</option>
+          {% for agent in agents %}
+            <option value="{{ agent.id }}">{{ agent.get_full_name|default:agent.username }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" onclick="closeModal('edit-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
+        <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+          <span>Update Property</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
   function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
   function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal('add-property-modal'); });
+  function openEditPropertyModal(btn) {
+    const form = document.getElementById('edit-property-form');
+    form.action = `/dashboard/admin/properties/${btn.dataset.id}/edit/`;
+    document.getElementById('edit-title').value = btn.dataset.title;
+    document.getElementById('edit-location').value = btn.dataset.location;
+    document.getElementById('edit-property-type').value = btn.dataset.propertyType;
+    document.getElementById('edit-listing-type').value = btn.dataset.listingType;
+    document.getElementById('edit-status').value = btn.dataset.status;
+    document.getElementById('edit-price').value = btn.dataset.price;
+    document.getElementById('edit-bedrooms').value = btn.dataset.bedrooms;
+    document.getElementById('edit-bathrooms').value = btn.dataset.bathrooms;
+    document.getElementById('edit-size-label').value = btn.dataset.sizeLabel;
+    document.getElementById('edit-caretaker').value = btn.dataset.caretaker;
+    openModal('edit-property-modal');
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal('add-property-modal');
+      closeModal('edit-property-modal');
+    }
+  });
 </script>
 {% endblock %}
