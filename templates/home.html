@@ -24,7 +24,7 @@
         <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
           <a href="{% url 'properties' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold shadow-md hover:opacity-90 transition-opacity duration-150">
             <span>Browse Properties</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            <span class="w-4 h-4" data-lucide-icon="ChevronRight" aria-hidden="true"></span>
           </a>
           <a href="{% url 'contacts' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-pure-white text-forest-green border border-light-outline-variant font-label text-label-lg font-bold shadow-md hover:bg-light-primary-container transition-colors duration-150">
             <span>Schedule Visit</span>
@@ -43,7 +43,7 @@
             <span class="font-label text-label-sm font-bold text-charcoal">Location</span>
             <div class="flex items-center gap-gutter-xs">
               <input type="text" name="location" placeholder="Enter area or neighbourhood" class="w-full border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
-              <span class="material-symbols-outlined text-forest-green text-title-md shrink-0" aria-hidden="true">location_on</span>
+              <span class="w-4 h-4 shrink-0" data-lucide-icon="MapPin" aria-hidden="true"></span>
             </div>
           </label>
 
@@ -96,6 +96,56 @@
     </div>
   </section>
 
+  <!-- About Jotemo -->
+  <section class="py-section bg-light-surface-dim">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl lg:gap-16 items-center">
+        <div class="relative min-h-72 sm:min-h-96 rounded-md overflow-hidden bg-light-surface-container shadow-md">
+          <img src="{% static 'images/hero section.jpeg' %}" alt="A Jotemo-listed apartment building in Naivasha" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-linear-to-t from-charcoal/65 via-transparent to-transparent"></div>
+          <p class="absolute bottom-gutter-lg left-gutter-lg right-gutter-lg font-headline text-headline-md text-pure-white text-balance">
+            A better place to call home.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <p class="font-label text-label-sm text-deep-crimson uppercase tracking-widest font-bold">
+            About Jotemo Agencies
+          </p>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green text-balance">
+            More than properties. We build futures.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            We help families, landlords, and investors make confident property decisions in Naivasha. From finding the right home to caring for your investment, our local team brings clear guidance and personal service to every step.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md py-gutter-md border-y border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-5 h-5 text-deep-crimson" data-lucide-icon="Compass" aria-hidden="true"></span>
+              <p class="font-headline text-headline-sm text-forest-green">10+</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Years of local insight</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-5 h-5 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
+              <p class="font-headline text-headline-sm text-forest-green">5</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Naivasha neighborhoods</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-5 h-5 text-deep-crimson" data-lucide-icon="Building2" aria-hidden="true"></span>
+              <p class="font-headline text-headline-sm text-forest-green">3</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Ways to work with us</p>
+            </div>
+          </div>
+
+          <a href="{% url 'about' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg font-bold text-forest-green hover:text-deep-crimson transition-colors duration-150">
+            <span>Get to know us</span>
+            <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Featured Properties Grid -->
   <section class="py-section bg-light-surface-dim">
     <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
@@ -110,7 +160,7 @@
         </div>
         <a href="{% url 'properties' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg font-bold text-deep-crimson hover:underline">
           <span>Explore All Listings</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <span class="w-4 h-4" data-lucide-icon="ArrowRight" aria-hidden="true"></span>
         </a>
       </div>
 
@@ -128,14 +178,14 @@
               <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 14,500,000</p>
               <h3 class="font-headline text-headline-sm text-light-on-surface">Nelfix Apartments</h3>
               <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+                <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
                 <span>Kayole, Naivasha</span>
               </p>
             </header>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 4 Beds</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 3 Baths</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span> 0.5 Acre</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> 4 Beds</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> 3 Baths</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Ruler" aria-hidden="true"></span> 0.5 Acre</span>
             </div>
             <footer class="pt-gutter-sm mt-auto">
               <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
@@ -158,14 +208,14 @@
               <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 85,000 / mo</p>
               <h3 class="font-headline text-headline-sm text-light-on-surface">The Lake's apartment</h3>
               <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+                <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
                 <span>Kayole, Naivasha</span>
               </p>
             </header>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 3 Beds</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 2 Baths</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span> 0.25 Acre</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> 3 Beds</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> 2 Baths</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Ruler" aria-hidden="true"></span> 0.25 Acre</span>
             </div>
             <footer class="pt-gutter-sm mt-auto">
               <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
@@ -188,14 +238,14 @@
               <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 42,000 / mo</p>
               <h3 class="font-headline text-headline-sm text-light-on-surface">Kayole Green Apartments</h3>
               <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+                <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
                 <span>Kayole, Naivasha</span>
               </p>
             </header>
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bed</span> 2 Beds</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bathtub</span> 2 Baths</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span> 1 Bay</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> 2 Beds</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> 2 Baths</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="CarFront" aria-hidden="true"></span> 1 Bay</span>
             </div>
             <footer class="pt-gutter-sm mt-auto">
               <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
@@ -223,7 +273,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
         <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
           <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+            <span class="w-6 h-6" data-lucide-icon="BadgeCheck" aria-hidden="true"></span>
           </div>
           <h3 class="font-headline text-headline-sm text-forest-green">Verified Titles</h3>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
@@ -233,7 +283,7 @@
 
         <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
           <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">explore</span>
+            <span class="w-6 h-6" data-lucide-icon="Compass" aria-hidden="true"></span>
           </div>
           <h3 class="font-headline text-headline-sm text-forest-green">Expert Naivasha Guidance</h3>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
@@ -243,7 +293,7 @@
 
         <article class="bg-light-surface-dim border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
           <div class="w-12 h-12 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">real_estate_agent</span>
+            <span class="w-6 h-6" data-lucide-icon="Building2" aria-hidden="true"></span>
           </div>
           <h3 class="font-headline text-headline-sm text-forest-green">Seamless Management</h3>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
@@ -268,10 +318,10 @@
         </div>
         <div class="flex items-center gap-gutter-sm">
           <button type="button" onclick="rotateTestimonial(-1)" aria-label="Previous testimonial" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-150">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            <span class="w-4 h-4" data-lucide-icon="ChevronLeft" aria-hidden="true"></span>
           </button>
           <button type="button" onclick="rotateTestimonial(1)" aria-label="Next testimonial" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-150">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            <span class="w-4 h-4" data-lucide-icon="ChevronRight" aria-hidden="true"></span>
           </button>
         </div>
       </div>
