@@ -33,7 +33,7 @@
       <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ users_with_roles|length }} accounts</span>
     </div>
     <button type="button" onclick="openModal('add-user-modal')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+      <i data-lucide="user-plus" class="w-4 h-4"></i>
       <span>Add New Account</span>
     </button>
   </header>
@@ -110,7 +110,7 @@
         <p class="font-body text-body-md text-light-primary-container">Create an Admin or Agent login.</p>
       </div>
       <button type="button" onclick="closeModal('add-user-modal')" aria-label="Close modal" class="w-9 h-9 rounded hover:bg-on-forest-green/10 flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </header>
     <form method="post" action="{% url 'manage_users' %}" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
@@ -147,7 +147,7 @@
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('add-user-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
         <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
           <span>Create Account</span>
         </button>
       </div>

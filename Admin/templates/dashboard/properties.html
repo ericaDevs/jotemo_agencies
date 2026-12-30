@@ -33,7 +33,7 @@
       <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_properties }} records</span>
     </div>
     <button type="button" onclick="openModal('add-property-modal')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_home</span>
+      <i data-lucide="plus-circle" class="w-4 h-4"></i>
       <span>Add New Property</span>
     </button>
   </header>
@@ -114,7 +114,7 @@
         <p class="font-body text-body-md text-light-primary-container">Register a new Naivasha listing.</p>
       </div>
       <button type="button" onclick="closeModal('add-property-modal')" aria-label="Close modal" class="w-9 h-9 rounded hover:bg-on-forest-green/10 flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </header>
     <form method="post" action="{% url 'manage_properties' %}" enctype="multipart/form-data" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
@@ -180,7 +180,7 @@
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('add-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
         <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_home</span>
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
           <span>Save Property</span>
         </button>
       </div>
@@ -197,7 +197,7 @@
         <p class="font-body text-body-md text-light-primary-container">Update property details.</p>
       </div>
       <button type="button" onclick="closeModal('edit-property-modal')" aria-label="Close modal" class="w-9 h-9 rounded hover:bg-on-forest-green/10 flex items-center justify-center">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </header>
     <form id="edit-property-form" method="post" action="" enctype="multipart/form-data" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
@@ -263,7 +263,7 @@
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('edit-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
         <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold shadow-sm hover:opacity-90">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+          <i data-lucide="save" class="w-4 h-4"></i>
           <span>Update Property</span>
         </button>
       </div>
