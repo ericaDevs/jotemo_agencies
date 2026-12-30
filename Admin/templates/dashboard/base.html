@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Dashboard — Jotemo Agencies{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sticky Full-Height Left Sidebar -->
+    <aside class="hidden lg:flex sticky top-0 h-screen overflow-y-auto w-64 shrink-0 bg-forest-green text-on-forest-green flex-col justify-between border-r border-light-outline-variant">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="{% url 'home' %}" class="flex items-center gap-gutter-sm pb-gutter-md border-b border-on-forest-green/15">
+          <div class="w-9 h-9 rounded bg-light-surface flex items-center justify-center relative overflow-hidden">
+            <span class="material-symbols-outlined text-forest-green text-title-lg" aria-hidden="true">roofing</span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-deep-crimson rounded-tl"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-forest-green leading-none">Jotemo Admin</span>
+            <span class="font-label text-label-sm font-bold text-light-primary-container">Naivasha HQ</span>
+          </div>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Navigation">
+          <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'admin_dashboard' %}bg-deep-crimson text-on-deep-crimson{% else %}text-light-primary-container hover:bg-on-forest-green/10{% endif %}">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="{% url 'manage_users' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'manage_users' %}bg-deep-crimson text-on-deep-crimson{% else %}text-light-primary-container hover:bg-on-forest-green/10{% endif %}">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>Admins &amp; Agents</span>
+          </a>
+          <a href="{% url 'manage_properties' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'manage_properties' %}bg-deep-crimson text-on-deep-crimson{% else %}text-light-primary-container hover:bg-on-forest-green/10{% endif %}">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Properties</span>
+          </a>
+          <a href="{% url 'manage_tenants' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'manage_tenants' %}bg-deep-crimson text-on-deep-crimson{% else %}text-light-primary-container hover:bg-on-forest-green/10{% endif %}">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span>Tenants</span>
+          </a>
+          <a href="{% url 'manage_inquiries' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded font-label text-label-lg font-bold transition-colors duration-150 {% if request.resolver_match.url_name == 'manage_inquiries' %}bg-deep-crimson text-on-deep-crimson{% else %}text-light-primary-container hover:bg-on-forest-green/10{% endif %}">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+            <span>Inquiries</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-on-forest-green/15 flex flex-col gap-gutter-sm">
+        <a href="{% url 'agent_dashboard' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-light-primary-container hover:text-on-forest-green">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+          <span>Switch to Agent View</span>
+        </a>
+        <a href="{% url 'logout' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm font-bold text-light-primary-container hover:text-on-forest-green">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-sm min-h-20 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-sm sm:text-headline-md text-forest-green leading-none">{% block page_title %}Portfolio Overview{% endblock %}</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">{% block page_subtitle %}Jotemo Agencies — Naivasha Admin Portal{% endblock %}</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Mobile Quick Links -->
+          <div class="flex lg:hidden flex-wrap items-center gap-gutter-xs">
+            <a href="{% url 'admin_dashboard' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Home</a>
+            <a href="{% url 'manage_users' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Staff</a>
+            <a href="{% url 'manage_properties' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Props</a>
+            <a href="{% url 'manage_tenants' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Tenants</a>
+            <a href="{% url 'manage_inquiries' %}" class="px-gutter-sm py-1 rounded border border-forest-green text-forest-green font-label text-label-sm font-bold">Inq</a>
+            <a href="{% url 'logout' %}" class="px-gutter-sm py-1 rounded bg-bright-red text-on-bright-red font-label text-label-sm font-bold">Out</a>
+          </div>
+          <div class="hidden sm:flex flex-col text-right pl-gutter-md border-l border-light-outline-variant">
+            <span class="font-label text-label-lg font-bold text-light-on-surface leading-none">{{ request.user.get_full_name|default:request.user.username }}</span>
+            <span class="font-label text-label-sm font-bold text-deep-crimson">Administrator</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+        {% if messages %}
+          <div class="flex flex-col gap-gutter-xs">
+            {% for message in messages %}
+              <div class="px-gutter-md py-gutter-sm rounded text-body-md border {% if message.tags == 'error' %}bg-light-error-container text-light-on-error-container border-bright-red{% else %}bg-light-success-container text-light-on-success-container border-vivid-green{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

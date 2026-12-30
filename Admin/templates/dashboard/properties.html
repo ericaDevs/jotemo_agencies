@@ -1,0 +1,157 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Properties — Jotemo Admin{% endblock %}
+{% block page_title %}Properties{% endblock %}
+{% block page_subtitle %}Manage all property listings stored in the database.{% endblock %}
+
+{% block content %}
+<!-- Metric Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Properties</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_properties }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Available</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ available_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Occupied</h2>
+    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ occupied_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Reserved / Sold</h2>
+    <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ reserved_sold_count }}</p>
+  </article>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+  <!-- Add Property Form -->
+  <section class="xl:col-span-4 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+    <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-md border-b-4 border-deep-crimson">
+      <h2 class="font-headline text-headline-sm text-on-forest-green">Add Property</h2>
+      <p class="font-body text-body-md text-light-primary-container">Register a new Naivasha listing.</p>
+    </header>
+    <form method="post" action="{% url 'manage_properties' %}" class="p-gutter-lg flex flex-col gap-gutter-md">
+      {% csrf_token %}
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Title *</span>
+        <input type="text" name="title" required placeholder="e.g. Milimani Acacia Villa" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Location</span>
+          <select name="location" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in locations %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Type</span>
+          <select name="property_type" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in property_types %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Listing</span>
+          <select name="listing_type" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in listing_types %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Status</span>
+          <select name="status" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+            {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Price (KES) *</span>
+        <input type="number" name="price" required min="0" step="0.01" placeholder="85000" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      </label>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Beds</span>
+          <input type="number" name="bedrooms" min="0" value="0" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Baths</span>
+          <input type="number" name="bathrooms" min="0" value="0" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Size</span>
+          <input type="text" name="size_label" placeholder="0.5 Acre" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs text-body-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Agent</span>
+        <select name="assigned_agent" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          <option value="">— Unassigned —</option>
+          {% for agent in agents %}
+            <option value="{{ agent.id }}">{{ agent.get_full_name|default:agent.username }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_home</span>
+        <span>Add Property</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Properties Table -->
+  <section class="xl:col-span-8 bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-forest-green">All Properties</h2>
+      <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_properties }} records</span>
+    </header>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-dim border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Property</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Location</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Price (KES)</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Agent</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          {% for prop in properties %}
+            <tr class="hover:bg-light-surface-dim">
+              <td class="px-gutter-lg py-gutter-md">
+                <p class="font-title text-title-md font-bold text-light-on-surface">{{ prop.title }}</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">{{ prop.property_type }} • {{ prop.listing_type }}</p>
+              </td>
+              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">{{ prop.location }}</td>
+              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ prop.price|floatformat:0 }}</td>
+              <td class="px-gutter-lg py-gutter-md">
+                <span class="inline-flex px-gutter-sm py-0.5 rounded-full font-label text-label-sm font-bold {% if prop.status == 'Available' or prop.status == 'Occupied' %}bg-vivid-green text-on-vivid-green{% elif prop.status == 'Reserved' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-forest-green text-on-forest-green{% endif %}">
+                  {{ prop.status }}
+                </span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">
+                {% if prop.assigned_agent %}{{ prop.assigned_agent.get_full_name|default:prop.assigned_agent.username }}{% else %}—{% endif %}
+              </td>
+              <td class="px-gutter-lg py-gutter-md">
+                <form method="post" action="{% url 'delete_property' prop.id %}" onsubmit="return confirm('Delete property {{ prop.title }}?');">
+                  {% csrf_token %}
+                  <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
+                No properties found in the database yet. Use the form on the left to add one.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

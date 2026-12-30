@@ -1,415 +1,120 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard — Jotemo Agencies | Naivasha Real Estate</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'forest-green': '#14532D',
-        'on-forest-green': '#FFFFFF',
-        'deep-crimson': '#8B0000',
-        'on-deep-crimson': '#FFFFFF',
-        'vivid-green': '#22C55E',
-        'on-vivid-green': '#002109',
-        'bright-red': '#DC2626',
-        'on-bright-red': '#FFFFFF',
-        'pure-white': '#FFFFFF',
-        'soft-off-white': '#F8FAF9',
-        'charcoal': '#1E293B',
-        'light-primary': '#14532D',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#EAF3E8',
-        'light-on-primary-container': '#00210D',
-        'light-secondary': '#8B0000',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEDEA',
-        'light-on-secondary-container': '#410000',
-        'light-surface': '#FFFFFF',
-        'light-surface-dim': '#F8FAF9',
-        'light-surface-container-low': '#F8FAF9',
-        'light-surface-container': '#EAF3E8',
-        'light-surface-container-high': '#DCE5DA',
-        'light-on-surface': '#1E293B',
-        'light-on-surface-variant': '#545F73',
-        'light-outline': '#8691A7',
-        'light-outline-variant': '#DCE5DA',
-        'light-success': '#22C55E',
-        'light-on-success': '#002109',
-        'light-success-container': '#C5FFC9',
-        'light-on-success-container': '#003915',
-        'light-error': '#DC2626',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#410002',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Fanwood Text"', 'sans-serif'],
-        'headline': ['"Fanwood Text"', 'sans-serif'],
-        'title': ['"Lato"', 'sans-serif'],
-        'body': ['"Lato"', 'sans-serif'],
-        'label': ['"Lato"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '0.4px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.3px', fontWeight: '400' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '400' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fanwood+Text&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+{% extends 'dashboard/base.html' %}
 
-    <!-- Left Sidebar: Deep Forest Green -->
-    <aside class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-forest-green text-on-forest-green flex-col justify-between border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
-      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
-        <!-- Brand Mark -->
-        <a href="{% url 'home' %}" class="flex items-center gap-gutter-sm pb-gutter-md border-b border-on-forest-green/15">
-          <div class="w-9 h-9 rounded bg-light-surface flex items-center justify-center relative overflow-hidden">
-            <span class="material-symbols-outlined text-forest-green text-title-lg" aria-hidden="true">roofing</span>
-            <span class="absolute bottom-0 right-0 w-3 h-3 bg-deep-crimson rounded-tl"></span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline text-title-lg text-on-forest-green leading-none" data-design-text-token="title-lg">Jotemo Admin</span>
-            <span class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">Naivasha HQ</span>
-          </div>
-        </a>
+{% block title %}Admin Dashboard — Jotemo Agencies{% endblock %}
+{% block page_title %}Portfolio Overview{% endblock %}
+{% block page_subtitle %}Live summary of properties, tenants, and inquiries from the database.{% endblock %}
 
-        <!-- Navigation Menu -->
-        <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Navigation">
-          <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-deep-crimson text-on-deep-crimson font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
-            <span>Overview</span>
-          </a>
-          <a href="{% url 'manage_users' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
-            <span>Admins &amp; Agents</span>
-          </a>
-          <a href="{% url 'properties' %}" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
-            <span>All Properties</span>
-          </a>
-          <a href="#tenants" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
-            <span>Tenants</span>
-          </a>
-          <a href="#leases" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
-            <span>Leases</span>
-          </a>
-          <a href="#inquiries" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="inline-flex items-center gap-gutter-sm">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
-              <span>Inquiries</span>
-            </span>
-            <span class="px-gutter-xs py-0.5 rounded-full bg-bright-red text-on-bright-red font-label text-label-sm tabular-nums" data-design-text-token="label-sm">18</span>
-          </a>
-          <a href="#rent-payments" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
-            <span>Rent Payments</span>
-          </a>
-          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-on-forest-green/10 font-label text-label-lg" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
-            <span>Settings</span>
-          </a>
-        </nav>
-      </div>
+{% block content %}
+<!-- 4 Metric Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+    <header class="flex items-center justify-between">
+      <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Properties</h2>
+      <span class="w-10 h-10 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span>
+      </span>
+    </header>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_properties }}</p>
+    <a href="{% url 'manage_properties' %}" class="font-label text-label-sm font-bold text-deep-crimson hover:underline">Manage Properties →</a>
+  </article>
 
-      <div class="p-gutter-lg border-t border-on-forest-green/15 flex flex-col gap-gutter-sm">
-        <a href="{% url 'agent_dashboard' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary-container hover:text-on-forest-green" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
-          <span>Switch to Agent View</span>
-        </a>
-        <a href="{% url 'logout' %}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary-container hover:text-on-forest-green" data-design-text-token="label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
-          <span>Sign Out</span>
-        </a>
-      </div>
-    </aside>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+    <header class="flex items-center justify-between">
+      <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Occupied Units</h2>
+      <span class="w-10 h-10 rounded bg-vivid-green text-on-vivid-green flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+      </span>
+    </header>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ occupied_properties }}</p>
+    <p class="font-label text-label-sm text-light-on-surface-variant">Currently leased properties</p>
+  </article>
 
-    <!-- Main Workspace -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top Header -->
-      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-sm min-h-20 flex items-center justify-between gap-gutter-md">
-        <div class="relative flex items-center flex-1 max-w-md min-w-0">
-          <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
-          <input type="search" placeholder="Search properties, tenants, or M-Pesa refs..." class="w-full rounded border border-light-outline-variant bg-light-surface-dim pl-10 pr-gutter-md py-gutter-xs text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-forest-green focus:ring-1 focus:ring-forest-green">
-        </div>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+    <header class="flex items-center justify-between">
+      <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Active Tenants</h2>
+      <span class="w-10 h-10 rounded bg-deep-crimson text-on-deep-crimson flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+      </span>
+    </header>
+    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ active_tenants }}</p>
+    <a href="{% url 'manage_tenants' %}" class="font-label text-label-sm font-bold text-deep-crimson hover:underline">Manage Tenants →</a>
+  </article>
 
-        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
-          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
-            <span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-bright-red text-on-bright-red font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
-          </button>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+    <header class="flex items-center justify-between">
+      <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">New Inquiries</h2>
+      <span class="w-10 h-10 rounded bg-bright-red text-on-bright-red flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">priority_high</span>
+      </span>
+    </header>
+    <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ pending_inquiries }}</p>
+    <a href="{% url 'manage_inquiries' %}" class="font-label text-label-sm font-bold text-deep-crimson hover:underline">View Inquiries →</a>
+  </article>
+</section>
 
-          <div class="flex items-center gap-gutter-sm pl-gutter-sm lg:pl-gutter-md border-l border-light-outline-variant">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVLBXUKj-F0e1Q7OG__SpUgYp33sXtneH8CJwgpd-JgYygbPTyYnZpyQhVVmxBH55s_w_RVYMVwGT_Gbfz6ahOQ7vlGPzrQluHfZLVvZyPlYw_PO9KoQTIq0pF2fLQg7YvKLkQbxgkvOiriAPWHr6QS-wGmR6aJmmuMFvjW5IRiEhYRDUuxo6sNsYrBp2lll4TWyO7weD1SNz7Rrek_omB-xFLiMfCXaZB6tG9kVDgexaMc_1muA" alt="Beatrice Wanjiku" class="w-10 h-10 rounded-full object-cover border border-forest-green">
-            <div class="hidden sm:flex flex-col">
-              <span class="font-label text-label-lg text-light-on-surface leading-none" data-design-text-token="label-lg">Beatrice Wanjiku</span>
-              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Managing Director</span>
-            </div>
-            <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
-          </div>
-        </div>
-      </header>
-
-      <!-- Dashboard Content -->
-      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-          <div>
-            <h1 class="font-headline text-headline-lg text-forest-green" data-design-text-token="headline-lg">Portfolio Overview</h1>
-            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Naivasha &amp; Nakuru County property management summary for December 2026.</p>
-          </div>
-          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="self-start sm:self-center shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg shadow-sm hover:opacity-90">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
-            <span data-design-text-token="label-lg">+ Add Property</span>
-          </button>
-        </div>
-
-        <!-- 4 KPI Cards -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
-          <!-- KPI 1: Total Properties -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
-            <header class="flex items-center justify-between">
-              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Properties</h2>
-              <span class="w-10 h-10 rounded bg-light-primary-container text-forest-green flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span>
-              </span>
-            </header>
-            <p class="font-headline text-headline-lg text-forest-green tabular-nums" data-design-text-token="headline-lg">142</p>
-            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Across 6 Naivasha zones</p>
-          </article>
-
-          <!-- KPI 2: Occupied Units -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
-            <header class="flex items-center justify-between">
-              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Occupied Units</h2>
-              <span class="w-10 h-10 rounded bg-vivid-green text-on-vivid-green flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
-              </span>
-            </header>
-            <p class="font-headline text-headline-lg text-forest-green tabular-nums" data-design-text-token="headline-lg">88%</p>
-            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">125 of 142 units leased</p>
-          </article>
-
-          <!-- KPI 3: Monthly Rent Collected -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
-            <header class="flex items-center justify-between">
-              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Monthly Rent Collected</h2>
-              <span class="w-10 h-10 rounded bg-deep-crimson text-on-deep-crimson flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
-              </span>
-            </header>
-            <p class="font-headline text-headline-lg text-deep-crimson tabular-nums" data-design-text-token="headline-lg">KES 3.4M</p>
-            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">94% of December target</p>
-          </article>
-
-          <!-- KPI 4: Pending Inquiries -->
-          <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
-            <header class="flex items-center justify-between">
-              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Pending Inquiries</h2>
-              <span class="w-10 h-10 rounded bg-bright-red text-on-bright-red flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">priority_high</span>
-              </span>
-            </header>
-            <p class="font-headline text-headline-lg text-bright-red tabular-nums" data-design-text-token="headline-lg">18</p>
-            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">6 awaiting agent callback</p>
-          </article>
-        </section>
-
-        <!-- Main Grid: Property Management Table + Sidebar Widgets -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
-          <!-- Property Management Table -->
-          <section class="xl:col-span-8 bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
-            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
-              <h2 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Managed Properties</h2>
-              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Showing 5 recent units</span>
-            </header>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-light-surface-dim border-b border-light-outline-variant">
-                  <tr>
-                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Property Name</th>
-                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Location</th>
-                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Price (KES)</th>
-                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Occupancy</th>
-                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Assigned Agent</th>
-                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase">Actions</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-light-outline-variant">
-                  <tr class="hover:bg-light-surface-dim">
-                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Milimani Acacia Villa</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Milimani</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">KES 14,500,000</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm" data-design-text-token="label-sm">Occupied</span>
-                    </td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface" data-design-text-token="body-md">Samuel Karanja</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <button type="button" class="text-forest-green font-label text-label-sm hover:underline" data-design-text-token="label-sm">Manage</button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-dim">
-                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Lakeview Veranda House</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lakeview</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">KES 85,000/mo</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-bright-red text-on-bright-red font-label text-label-sm" data-design-text-token="label-sm">Vacant</span>
-                    </td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface" data-design-text-token="body-md">Faith Chebet</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <button type="button" class="text-forest-green font-label text-label-sm hover:underline" data-design-text-token="label-sm">Manage</button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-dim">
-                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kayole Green Apt B4</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kayole</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">KES 42,000/mo</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm" data-design-text-token="label-sm">Occupied</span>
-                    </td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface" data-design-text-token="body-md">Faith Chebet</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <button type="button" class="text-forest-green font-label text-label-sm hover:underline" data-design-text-token="label-sm">Manage</button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-dim">
-                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kenyatta Ave Suite 2</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Naivasha Town</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">KES 120,000/mo</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm" data-design-text-token="label-sm">Occupied</span>
-                    </td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface" data-design-text-token="body-md">Beatrice Wanjiku</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <button type="button" class="text-forest-green font-label text-label-sm hover:underline" data-design-text-token="label-sm">Manage</button>
-                    </td>
-                  </tr>
-                  <tr class="hover:bg-light-surface-dim">
-                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kinungi Ridge Cottage</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kinungi</td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">KES 55,000/mo</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-bright-red text-on-bright-red font-label text-label-sm" data-design-text-token="label-sm">Vacant</span>
-                    </td>
-                    <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface" data-design-text-token="body-md">Samuel Karanja</td>
-                    <td class="px-gutter-lg py-gutter-md">
-                      <button type="button" class="text-forest-green font-label text-label-sm hover:underline" data-design-text-token="label-sm">Manage</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- Sidebar Widgets: Recent Leads & Rent Payment Activity Timeline -->
-          <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
-            <!-- Rent Payment Activity Timeline -->
-            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-              <h2 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Rent Payment Activity</h2>
-              <ul class="flex flex-col gap-gutter-md">
-                <li class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
-                  <div>
-                    <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kayole Apt B4 — M-Pesa</p>
-                    <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Today, 10:24 AM</p>
-                  </div>
-                  <span class="px-gutter-sm py-0.5 rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm tabular-nums" data-design-text-token="label-sm">KES 42,000</span>
-                </li>
-                <li class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
-                  <div>
-                    <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kenyatta Ave Suite 2</p>
-                    <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Yesterday, 4:15 PM</p>
-                  </div>
-                  <span class="px-gutter-sm py-0.5 rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm tabular-nums" data-design-text-token="label-sm">KES 120,000</span>
-                </li>
-                <li class="flex items-start justify-between gap-gutter-sm">
-                  <div>
-                    <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Milimani Cottage 3</p>
-                    <p class="font-label text-label-sm text-deep-crimson" data-design-text-token="label-sm">Due in 2 days</p>
-                  </div>
-                  <span class="px-gutter-sm py-0.5 rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Pending</span>
-                </li>
-              </ul>
-            </section>
-
-            <!-- Recent Leads -->
-            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-              <h2 class="font-headline text-headline-sm text-forest-green" data-design-text-token="headline-sm">Recent Leads</h2>
-              <ul class="flex flex-col gap-gutter-sm">
-                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-dim">
-                  <div>
-                    <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Esther Muthoni</p>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Milimani 4BR Viewing</p>
-                  </div>
-                  <span class="font-label text-label-sm text-bright-red" data-design-text-token="label-sm">New</span>
-                </li>
-                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-dim">
-                  <div>
-                    <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Josephat Ochieng</p>
-                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Karagita 0.5 Acre Inquiry</p>
-                  </div>
-                  <span class="font-label text-label-sm text-forest-green" data-design-text-token="label-sm">Assigned</span>
-                </li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </main>
+<!-- Recent Tables -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+  <section class="xl:col-span-7 bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-forest-green">Recent Properties</h2>
+      <a href="{% url 'manage_properties' %}" class="font-label text-label-sm font-bold text-deep-crimson hover:underline">View All</a>
+    </header>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-dim border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Title</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Location</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Price (KES)</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          {% for prop in recent_properties %}
+            <tr class="hover:bg-light-surface-dim">
+              <td class="px-gutter-lg py-gutter-md font-title text-title-md font-bold text-light-on-surface">{{ prop.title }}</td>
+              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant">{{ prop.location }}</td>
+              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface tabular-nums">{{ prop.price|floatformat:0 }}</td>
+              <td class="px-gutter-lg py-gutter-md">
+                <span class="inline-flex px-gutter-sm py-0.5 rounded-full font-label text-label-sm font-bold {% if prop.status == 'Available' or prop.status == 'Occupied' %}bg-vivid-green text-on-vivid-green{% elif prop.status == 'Reserved' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-forest-green text-on-forest-green{% endif %}">
+                  {{ prop.status }}
+                </span>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="px-gutter-lg py-gutter-lg text-center text-body-md text-light-on-surface-variant">
+                No properties added yet. <a href="{% url 'manage_properties' %}" class="text-forest-green font-bold hover:underline">Add one now</a>.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-  </div>
+  </section>
 
-
-</body></html>
+  <section class="xl:col-span-5 bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-forest-green">Recent Inquiries</h2>
+      <a href="{% url 'manage_inquiries' %}" class="font-label text-label-sm font-bold text-deep-crimson hover:underline">View All</a>
+    </header>
+    <div class="divide-y divide-light-outline-variant">
+      {% for inq in recent_inquiries %}
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md font-bold text-light-on-surface truncate">{{ inq.full_name }}</p>
+            <p class="font-body text-body-md text-light-on-surface-variant truncate">{{ inq.message }}</p>
+          </div>
+          <span class="shrink-0 px-gutter-sm py-0.5 rounded-full font-label text-label-sm font-bold {% if inq.status == 'New' %}bg-bright-red text-on-bright-red{% elif inq.status == 'Assigned' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-vivid-green text-on-vivid-green{% endif %}">
+            {{ inq.status }}
+          </span>
+        </div>
+      {% empty %}
+        <p class="px-gutter-lg py-gutter-lg text-center text-body-md text-light-on-surface-variant">
+          No inquiries recorded yet.
+        </p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

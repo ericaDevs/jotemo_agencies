@@ -1,0 +1,142 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Inquiries — Jotemo Admin{% endblock %}
+{% block page_title %}Inquiries{% endblock %}
+{% block page_subtitle %}Track and resolve client inquiries and viewing requests.{% endblock %}
+
+{% block content %}
+<!-- Metric Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Total Inquiries</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ total_inquiries }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">New</h2>
+    <p class="font-headline text-headline-lg text-bright-red tabular-nums">{{ new_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Assigned</h2>
+    <p class="font-headline text-headline-lg text-deep-crimson tabular-nums">{{ assigned_count }}</p>
+  </article>
+  <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+    <h2 class="font-title text-title-md font-bold text-light-on-surface-variant">Resolved</h2>
+    <p class="font-headline text-headline-lg text-forest-green tabular-nums">{{ resolved_count }}</p>
+  </article>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+  <!-- Add Inquiry Form -->
+  <section class="xl:col-span-4 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+    <header class="bg-forest-green text-on-forest-green px-gutter-lg py-gutter-md border-b-4 border-deep-crimson">
+      <h2 class="font-headline text-headline-sm text-on-forest-green">Log Inquiry</h2>
+      <p class="font-body text-body-md text-light-primary-container">Record a new client inquiry.</p>
+    </header>
+    <form method="post" action="{% url 'manage_inquiries' %}" class="p-gutter-lg flex flex-col gap-gutter-md">
+      {% csrf_token %}
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Client Name *</span>
+        <input type="text" name="full_name" required placeholder="Esther Muthoni" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Phone</span>
+          <input type="text" name="phone" placeholder="+254 712 345 678" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-bold text-light-on-surface">Email</span>
+          <input type="email" name="email" placeholder="esther@example.co.ke" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+        </label>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Property</span>
+        <select name="property" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          <option value="">— General Inquiry —</option>
+          {% for prop in properties %}
+            <option value="{{ prop.id }}">{{ prop.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Agent</span>
+        <select name="assigned_agent" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          <option value="">— Unassigned —</option>
+          {% for agent in agents %}
+            <option value="{{ agent.id }}">{{ agent.get_full_name|default:agent.username }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Status</span>
+        <select name="status" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md">
+          {% for val, label in status_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Message *</span>
+        <textarea name="message" required rows="3" placeholder="Inquiry details..." class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md"></textarea>
+      </label>
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_comment</span>
+        <span>Save Inquiry</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Inquiries Table -->
+  <section class="xl:col-span-8 bg-light-surface border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+      <h2 class="font-headline text-headline-sm text-forest-green">All Inquiries</h2>
+      <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_inquiries }} records</span>
+    </header>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-dim border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Client</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Message</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Status</th>
+            <th class="px-gutter-lg py-gutter-sm font-label text-label-sm font-bold text-light-on-surface-variant uppercase">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          {% for inq in inquiries %}
+            <tr class="hover:bg-light-surface-dim">
+              <td class="px-gutter-lg py-gutter-md">
+                <p class="font-title text-title-md font-bold text-light-on-surface">{{ inq.full_name }}</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">{{ inq.phone|default:inq.email|default:"—" }}</p>
+              </td>
+              <td class="px-gutter-lg py-gutter-md text-body-md text-light-on-surface-variant max-w-xs">
+                <p class="truncate">{{ inq.message }}</p>
+                {% if inq.property %}<p class="font-label text-label-sm text-forest-green font-bold">{{ inq.property.title }}</p>{% endif %}
+              </td>
+              <td class="px-gutter-lg py-gutter-md">
+                <form method="post" action="{% url 'update_inquiry_status' inq.id %}">
+                  {% csrf_token %}
+                  <select name="status" onchange="this.form.submit()" class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1 text-label-sm font-bold focus:border-forest-green">
+                    {% for val, label in status_choices %}
+                      <option value="{{ val }}" {% if inq.status == val %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+              </td>
+              <td class="px-gutter-lg py-gutter-md">
+                <form method="post" action="{% url 'delete_inquiry' inq.id %}" onsubmit="return confirm('Delete inquiry from {{ inq.full_name }}?');">
+                  {% csrf_token %}
+                  <button type="submit" class="font-label text-label-sm font-bold text-bright-red hover:underline">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="px-gutter-lg py-gutter-xl text-center text-body-md text-light-on-surface-variant">
+                No inquiries found in the database yet. Use the form on the left to log one.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
