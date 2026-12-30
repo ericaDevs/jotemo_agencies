@@ -40,9 +40,9 @@
 
         <!-- Login CTA & Mobile Menu Toggle -->
         <div class="flex items-center gap-gutter-sm shrink-0">
-          <a href="/admin/" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90 transition-opacity duration-150">
+          <a href="{% url 'login' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90 transition-opacity duration-150">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span>Login</span>
+            <span>{% if request.user.is_authenticated %}Dashboard{% else %}Login{% endif %}</span>
           </a>
           <button type="button" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-forest-green hover:bg-light-primary-container flex items-center justify-center transition-colors duration-150">
             <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon" aria-hidden="true">menu</span>
