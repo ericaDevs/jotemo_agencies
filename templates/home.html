@@ -165,95 +165,48 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-        <!-- Property Card 1 -->
-        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-          <div class="relative h-56 bg-light-surface-container">
-            <img src="{% static 'images/hero section.jpeg' %}" alt="nelfix" class="w-full h-full object-cover">
-            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-              FOR RENT
-            </span>
-          </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <header class="flex flex-col gap-gutter-xs">
-              <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 14,500,000</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Nelfix Apartments</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-                <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
-                <span>Kayole, Naivasha</span>
-              </p>
-            </header>
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> 4 Beds</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> 3 Baths</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Ruler" aria-hidden="true"></span> 0.5 Acre</span>
+        {% for prop in featured_properties %}
+          <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <div class="relative h-56 bg-light-surface-container flex items-center justify-center">
+              {% with first_img=prop.images.first %}
+                {% if first_img %}
+                  <img src="{{ first_img.image.url }}" alt="{{ prop.title }}" class="w-full h-full object-cover">
+                {% else %}
+                  <span class="w-12 h-12 text-forest-green/40" data-lucide-icon="Building2" aria-hidden="true"></span>
+                {% endif %}
+              {% endwith %}
+              <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold uppercase">
+                {% if prop.listing_type == 'Sale' %}FOR SALE{% else %}FOR RENT{% endif %}
+              </span>
             </div>
-            <footer class="pt-gutter-sm mt-auto">
-              <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
-                View Details
-              </a>
-            </footer>
-          </div>
-        </article>
-
-        <!-- Property Card 2 -->
-        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-          <div class="relative h-56 bg-light-surface-container">
-            <img src="{% static 'images/lakes apartments.jpg' %}" alt="lakes" class="w-full h-full object-cover">
-            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-              FOR RENT
-            </span>
-          </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <header class="flex flex-col gap-gutter-xs">
-              <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 85,000 / mo</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">The Lake's apartment</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-                <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
-                <span>Kayole, Naivasha</span>
-              </p>
-            </header>
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> 3 Beds</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> 2 Baths</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Ruler" aria-hidden="true"></span> 0.25 Acre</span>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <header class="flex flex-col gap-gutter-xs">
+                <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">
+                  KES {{ prop.price|floatformat:0 }}{% if prop.listing_type == 'Rent' %} / mo{% endif %}
+                </p>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">{{ prop.title }}</h3>
+                <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+                  <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
+                  <span>{{ prop.location }}, Naivasha</span>
+                </p>
+              </header>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
+                {% if prop.bedrooms %}<span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> {{ prop.bedrooms }} Beds</span>{% endif %}
+                {% if prop.bathrooms %}<span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> {{ prop.bathrooms }} Baths</span>{% endif %}
+                {% if prop.size_label %}<span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Ruler" aria-hidden="true"></span> {{ prop.size_label }}</span>{% endif %}
+              </div>
+              <footer class="pt-gutter-sm mt-auto">
+                <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
+                  View Details
+                </a>
+              </footer>
             </div>
-            <footer class="pt-gutter-sm mt-auto">
-              <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
-                View Details
-              </a>
-            </footer>
+          </article>
+        {% empty %}
+          <div class="col-span-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl text-center">
+            <p class="font-body text-body-lg text-light-on-surface-variant">New Naivasha properties coming soon.</p>
           </div>
-        </article>
-
-        <!-- Property Card 3 -->
-        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-          <div class="relative h-56 bg-light-surface-container">
-            <img src="{% static 'images/new apartments.jpg' %}" alt="Kayole Court Modern Apartments" class="w-full h-full object-cover">
-            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-              FOR RENT
-            </span>
-          </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <header class="flex flex-col gap-gutter-xs">
-              <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 42,000 / mo</p>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Kayole Green Apartments</h3>
-              <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-                <span class="w-4 h-4 text-deep-crimson" data-lucide-icon="MapPin" aria-hidden="true"></span>
-                <span>Kayole, Naivasha</span>
-              </p>
-            </header>
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-body-md text-light-on-surface-variant">
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="BedDouble" aria-hidden="true"></span> 2 Beds</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="Bath" aria-hidden="true"></span> 2 Baths</span>
-              <span class="inline-flex items-center gap-gutter-xs"><span class="w-4 h-4" data-lucide-icon="CarFront" aria-hidden="true"></span> 1 Bay</span>
-            </div>
-            <footer class="pt-gutter-sm mt-auto">
-              <a href="{% url 'properties' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90 transition-opacity duration-150">
-                View Details
-              </a>
-            </footer>
-          </div>
-        </article>
+        {% endfor %}
       </div>
     </div>
   </section>

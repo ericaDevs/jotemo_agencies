@@ -46,3 +46,20 @@ class Property(models.Model):
 
     def __str__(self):
         return f'{self.title} ({self.location})'
+
+
+class PropertyImage(models.Model):
+    property = models.ForeignKey(
+        Property,
+        on_delete=models.CASCADE,
+        related_name='images',
+    )
+    image = models.ImageField(upload_to='properties/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'properties_images'
+        ordering = ['uploaded_at']
+
+    def __str__(self):
+        return f'Image for {self.property.title}'

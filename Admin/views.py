@@ -7,7 +7,7 @@ from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 
 from Agent.views import is_admin_user
-from Properties.models import Property
+from Properties.models import Property, PropertyImage
 from Support.models import Inquiry
 from Tenancy.models import Tenant
 
@@ -170,7 +170,7 @@ def manage_properties(request):
         if not title:
             messages.error(request, 'Property title is required.')
         else:
-            Property.objects.create(
+            prop = Property.objects.create(
                 title=title,
                 location=location,
                 property_type=property_type,
@@ -182,10 +182,13 @@ def manage_properties(request):
                 size_label=size_label,
                 assigned_caretaker=assigned_caretaker,
             )
+            uploaded_images = request.FILES.getlist('images')[:20]
+            for img in uploaded_images:
+                PropertyImage.objects.create(property=prop, image=img)
             messages.success(request, f'Property "{title}" added successfully.')
             return redirect('manage_properties')
 
-    properties = Property.objects.all()
+    properties = Property.objects.prefetch_related('images').all()
     agents = User.objects.filter(
         Q(is_superuser=True) | Q(is_staff=True) | Q(groups__name__in=['Admin', 'Agent'])
     ).distinct()
@@ -242,6 +245,11 @@ def edit_property(request, property_id):
             prop.size_label = size_label
             prop.assigned_caretaker = assigned_caretaker
             prop.save()
+            existing_count = prop.images.count()
+            remaining_slots = max(0, 20 - existing_count)
+            uploaded_images = request.FILES.getlist('images')[:remaining_slots]
+            for img in uploaded_images:
+                PropertyImage.objects.create(property=prop, image=img)
             messages.success(request, f'Property "{title}" updated successfully.')
     return redirect('manage_properties')
 

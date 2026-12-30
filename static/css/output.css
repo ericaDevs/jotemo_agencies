@@ -316,6 +316,9 @@
   .z-50 {
     z-index: 50;
   }
+  .col-span-full {
+    grid-column: 1 / -1;
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -983,6 +986,11 @@
     line-height: var(--tw-leading, var(--text-body-md--line-height));
     letter-spacing: var(--tw-tracking, var(--text-body-md--letter-spacing));
   }
+  .text-display-lg {
+    font-size: var(--text-display-lg);
+    line-height: var(--tw-leading, var(--text-display-lg--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-display-lg--letter-spacing));
+  }
   .text-display-lg-mobile {
     font-size: var(--text-display-lg-mobile);
     line-height: var(--tw-leading, var(--text-display-lg-mobile--line-height));
@@ -1081,6 +1089,12 @@
   }
   .text-forest-green {
     color: var(--color-forest-green);
+  }
+  .text-forest-green\/40 {
+    color: color-mix(in srgb, #14532D 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-forest-green) 40%, transparent);
+    }
   }
   .text-light-on-error-container {
     color: var(--color-light-on-error-container);
@@ -1203,6 +1217,32 @@
   .ease-out {
     --tw-ease: var(--ease-out);
     transition-timing-function: var(--ease-out);
+  }
+  .file\:mr-gutter-sm::file-selector-button {
+    margin-right: var(--spacing-gutter-sm);
+  }
+  .file\:rounded::file-selector-button {
+    border-radius: 0.25rem;
+  }
+  .file\:border-0::file-selector-button {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
+  .file\:bg-light-primary-container::file-selector-button {
+    background-color: var(--color-light-primary-container);
+  }
+  .file\:px-gutter-sm::file-selector-button {
+    padding-inline: var(--spacing-gutter-sm);
+  }
+  .file\:py-1::file-selector-button {
+    padding-block: var(--spacing);
+  }
+  .file\:font-bold::file-selector-button {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .file\:text-forest-green::file-selector-button {
+    color: var(--color-forest-green);
   }
   .placeholder\:text-light-on-surface-variant::placeholder {
     color: var(--color-light-on-surface-variant);

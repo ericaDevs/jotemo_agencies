@@ -117,7 +117,7 @@
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
       </button>
     </header>
-    <form method="post" action="{% url 'manage_properties' %}" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+    <form method="post" action="{% url 'manage_properties' %}" enctype="multipart/form-data" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
       {% csrf_token %}
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-sm font-bold text-light-on-surface">Title *</span>
@@ -173,6 +173,10 @@
         <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker *</span>
         <input type="text" name="caretaker_name" required placeholder="e.g. Alex Maina" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
       </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Property Images (up to 20)</span>
+        <input type="file" name="images" multiple accept="image/*" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md file:mr-gutter-sm file:py-1 file:px-gutter-sm file:rounded file:border-0 file:bg-light-primary-container file:text-forest-green file:font-bold">
+      </label>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('add-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>
         <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
@@ -196,7 +200,7 @@
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
       </button>
     </header>
-    <form id="edit-property-form" method="post" action="" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+    <form id="edit-property-form" method="post" action="" enctype="multipart/form-data" class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
       {% csrf_token %}
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-sm font-bold text-light-on-surface">Title *</span>
@@ -251,6 +255,10 @@
       <label class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-sm font-bold text-light-on-surface">Assigned Caretaker *</span>
         <input type="text" id="edit-caretaker" name="assigned_caretaker" required placeholder="e.g. Alex Maina" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md focus:border-forest-green focus:ring-1 focus:ring-forest-green">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-bold text-light-on-surface">Add More Images (up to 20 total)</span>
+        <input type="file" name="images" multiple accept="image/*" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs text-body-md file:mr-gutter-sm file:py-1 file:px-gutter-sm file:rounded file:border-0 file:bg-light-primary-container file:text-forest-green file:font-bold">
       </label>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
         <button type="button" onclick="closeModal('edit-property-modal')" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg font-bold hover:bg-light-surface-dim">Cancel</button>

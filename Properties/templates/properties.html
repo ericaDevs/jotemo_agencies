@@ -108,176 +108,51 @@
   <section class="lg:col-span-9 flex flex-col gap-gutter-lg">
     <div class="flex items-center justify-between">
       <p class="font-body text-body-md text-light-on-surface-variant">
-        Showing <span class="font-title text-title-md font-bold text-forest-green tabular-nums">6</span> verified properties in Naivasha
+        Showing <span class="font-title text-title-md font-bold text-forest-green tabular-nums">{{ properties|length }}</span> verified properties in Naivasha
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
-      <!-- Card 1: Available -->
-      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-        <div class="relative h-48 bg-light-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALfU1fupEvaRHndnAEWl0jJFaC5OVyntXql8zaY0C6vO81IVUM5h6goPYZRdiN6Jz82TjrXOB6kQcamqEmN2IOTcGF8DRTPa6XcEORlHqHcSS1kruyNiD9QnZ_VG1w_wJdzA08wYn3mM1eBGC6GKsJshbypOpvMIeK4A5APqEnNGg0e51uH96HVYn4wqhjrAaqyThJPm926ajr_Z1OnOVx0p0yFqJh3fuBUCR-IH-zdKF1zCkj-erv7HaI8rYy" alt="Milimani Acacia Villa" class="w-full h-full object-cover">
-          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-            Available
-          </span>
-        </div>
-        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 14,500,000</p>
-          <h3 class="font-headline text-headline-sm text-light-on-surface">Milimani Acacia Villa</h3>
-          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-            <span>Milimani, Naivasha</span>
-          </p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
-            <span>4 Beds</span>
-            <span>3 Baths</span>
-            <span>0.5 Acre</span>
+      {% for prop in properties %}
+        <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+          <div class="relative h-48 bg-light-surface-container flex items-center justify-center">
+            {% with first_img=prop.images.first %}
+              {% if first_img %}
+                <img src="{{ first_img.image.url }}" alt="{{ prop.title }}" class="w-full h-full object-cover">
+              {% else %}
+                <span class="material-symbols-outlined text-display-lg text-forest-green/40" aria-hidden="true">apartment</span>
+              {% endif %}
+            {% endwith %}
+            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm font-bold {% if prop.status == 'Available' %}bg-vivid-green text-on-vivid-green{% elif prop.status == 'Reserved' %}bg-deep-crimson text-on-deep-crimson{% else %}bg-forest-green text-on-forest-green{% endif %}">
+              {{ prop.status }}
+            </span>
           </div>
-          <footer class="pt-gutter-sm mt-auto">
-            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
-              View Details
-            </button>
-          </footer>
-        </div>
-      </article>
-
-      <!-- Card 2: Available -->
-      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-        <div class="relative h-48 bg-light-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-XcVbB1MWhnmcQKAqd22CpMErA0on-d1AMhEG6JI5DTJ_Tms5Hm6N6oksEMCUAKm4ivFIrkHN9T1N3aPheHbneLTHzPpKj42OZb4HN1GFY_I8g6Dud_550atm1ayVbUCIZO8sZTulWfa-q5O7vdbaCk_xCK4oZNaTla2yqAdKCxxdqRWX3ZRCkBv05JiFcy67outt1XKTwqKf58P7XL1u3k-JBcu2RFbg7y-C4_V8x6nJ93yS3KL9fOtqdyk" alt="Lakeview Veranda Bungalow" class="w-full h-full object-cover">
-          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-            Available
-          </span>
-        </div>
-        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 85,000 / mo</p>
-          <h3 class="font-headline text-headline-sm text-light-on-surface">Lakeview Veranda Bungalow</h3>
-          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-            <span>Lakeview, Naivasha</span>
-          </p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
-            <span>3 Beds</span>
-            <span>2 Baths</span>
-            <span>0.25 Acre</span>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+            <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">
+              KES {{ prop.price|floatformat:0 }}{% if prop.listing_type == 'Rent' %} / mo{% endif %}
+            </p>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">{{ prop.title }}</h3>
+            <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
+              <span>{{ prop.location }}, Naivasha</span>
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
+              {% if prop.bedrooms %}<span>{{ prop.bedrooms }} Beds</span>{% endif %}
+              {% if prop.bathrooms %}<span>{{ prop.bathrooms }} Baths</span>{% endif %}
+              {% if prop.size_label %}<span>{{ prop.size_label }}</span>{% endif %}
+            </div>
+            <footer class="pt-gutter-sm mt-auto">
+              <a href="{% url 'contacts' %}" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
+                Inquire Now
+              </a>
+            </footer>
           </div>
-          <footer class="pt-gutter-sm mt-auto">
-            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
-              View Details
-            </button>
-          </footer>
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl text-center">
+          <p class="font-body text-body-lg text-light-on-surface-variant">No properties listed yet. Check back soon!</p>
         </div>
-      </article>
-
-      <!-- Card 3: Reserved -->
-      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-        <div class="relative h-48 bg-light-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZnioBdRDH-_0ZxQGJHtmMPH9U34dhlAqi0EYoLoWZtl5qxEntfNJgGkzc4GOTpfsqBUgDt0Z4Ba6lFdfK9bv9YFJH3TQZ5gfD6ZbhZgN1a097wuNWmCe7_iKCxO-1UmaFyrBdpqxcEf1SxSMFUuLNFGeDIYGuhXQFyfobCnQcq21tRCg_vt4uhHJRYzuOGODCNsAl7NHqbu5BvvvmrlGpRilnz2BVzuMEjsieZCyNR7kE21DjI8ArSZAdbl4" alt="Karagita Prime Half-Acre Plot" class="w-full h-full object-cover">
-          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-deep-crimson text-on-deep-crimson font-label text-label-sm font-bold">
-            Reserved
-          </span>
-        </div>
-        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 3,800,000</p>
-          <h3 class="font-headline text-headline-sm text-light-on-surface">Karagita Acacia Plot</h3>
-          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-            <span>Karagita, Naivasha</span>
-          </p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
-            <span>0.5 Acre</span>
-            <span>Freehold Title</span>
-          </div>
-          <footer class="pt-gutter-sm mt-auto">
-            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-deep-crimson text-on-deep-crimson font-label text-label-lg font-bold hover:opacity-90">
-              Join Waitlist
-            </button>
-          </footer>
-        </div>
-      </article>
-
-      <!-- Card 4: Available -->
-      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-        <div class="relative h-48 bg-light-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4YSQ2zJ8T3ekdlebhm1g91XN2tFvU0MePeZ7cRec4LhFwX5312nfdCL6HC_kw-PbQCeCtgtm7uGUNgXhKpw9Mqi2wWryYTn1cBmTy7b5mwWhxPF9WrYsCsX0DmligqDeHgdBwgMMJTpgkXFBDtlkFbm49BxaDe87T4ckH4riUaBYM73p449Oc3O4YaG9jT3h0oHAT5_N--Xjc6nwvFW0qbXyaWibxDlpSh149wgQPQZ1imOaLtBZTV1wbSyRasJBP" alt="Kayole Green Apartments" class="w-full h-full object-cover">
-          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-            Available
-          </span>
-        </div>
-        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 42,000 / mo</p>
-          <h3 class="font-headline text-headline-sm text-light-on-surface">Kayole Green Apartments</h3>
-          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-            <span>Kayole, Naivasha</span>
-          </p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
-            <span>2 Beds</span>
-            <span>2 Baths</span>
-            <span>1 Parking</span>
-          </div>
-          <footer class="pt-gutter-sm mt-auto">
-            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
-              View Details
-            </button>
-          </footer>
-        </div>
-      </article>
-
-      <!-- Card 5: Sold -->
-      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-        <div class="relative h-48 bg-light-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbqWwK3qDMC0n_LzpCQPyXIaSlBQ1gCv-2mx7UiT30i6jUKYpA3sRywfcHXZPeNRqUwVzp8I3ANtGUkuPCJwsOs3dfxxU6YujpOIXjJTNW19cJ7fouetWBHktz3jCyGC0EgsXaPi8WAx-FlNSTgiQ7Z_y3s1A3N_d2dW-RiHpwOs9hPPzOk55B3nkb27e9Ocq2moVBpFJqj9xX1QBum807c2sTRFE839IVBnqGXxV_soNSDtSoDw1vpJGg8ETR" alt="Kinungi Highland Cottage" class="w-full h-full object-cover">
-          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-forest-green text-on-forest-green font-label text-label-sm font-bold">
-            Sold
-          </span>
-        </div>
-        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 9,200,000</p>
-          <h3 class="font-headline text-headline-sm text-light-on-surface">Kinungi Highland Cottage</h3>
-          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-            <span>Kinungi, Naivasha</span>
-          </p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
-            <span>3 Beds</span>
-            <span>2 Baths</span>
-            <span>1.0 Acre</span>
-          </div>
-          <footer class="pt-gutter-sm mt-auto">
-            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded border border-forest-green bg-light-surface text-forest-green font-label text-label-lg font-bold hover:bg-light-primary-container">
-              Similar Listings
-            </button>
-          </footer>
-        </div>
-      </article>
-
-      <!-- Card 6: Available Commercial -->
-      <article class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-        <div class="relative h-48 bg-light-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI-aUMspGRHD-wUnFtFJUNwNaNGUYVA5prnbeeiMiq-ipBlXwe1U0g_NzVJVknAmwcRUeg4z3M9BDmSSxI5-mDER6lqyqM74HALSWivoPUCkuQCQYhIxSnZF4YAxdMvhzfrtWIDIwgUvkICYwKvdnieqIbM2m1bqYNnLtO8pPXIIWo00mciS4JUtzCqm8mDcetQiGxLKm36uS3PxHq24A5ZWhRT94GeiQvvtYdu-Lg_M9p04ySllZs1apsNup2qQ" alt="Kenyatta Avenue Commercial Plaza" class="w-full h-full object-cover">
-          <span class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-vivid-green text-on-vivid-green font-label text-label-sm font-bold">
-            Available
-          </span>
-        </div>
-        <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-          <p class="font-title text-title-lg font-bold text-forest-green tabular-nums">KES 28,000,000</p>
-          <h3 class="font-headline text-headline-sm text-light-on-surface">Kenyatta Ave Office Block</h3>
-          <p class="text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-title-md text-deep-crimson" aria-hidden="true">location_on</span>
-            <span>Naivasha Town</span>
-          </p>
-          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant text-label-sm font-bold text-light-on-surface-variant">
-            <span>6 Suites</span>
-            <span>4,200 sq ft</span>
-          </div>
-          <footer class="pt-gutter-sm mt-auto">
-            <button type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-forest-green text-on-forest-green font-label text-label-lg font-bold hover:opacity-90">
-              View Details
-            </button>
-          </footer>
-        </div>
-      </article>
+      {% endfor %}
     </div>
   </section>
 </main>
