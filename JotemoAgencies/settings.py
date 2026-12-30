@@ -128,6 +128,9 @@ STATICFILES_DIRS = [
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+DEFAULT_FROM_EMAIL = 'Jotemo Agencies <info@jotemoagencies.co.ke>'
+# For production SMTP, update MAILERS['default'] to use smtp.EmailBackend.
+
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
