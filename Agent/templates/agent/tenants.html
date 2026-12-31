@@ -1,10 +1,14 @@
 {% extends 'agent/base.html' %}
+{% load static %}
 
 {% block title %}Tenants &amp; Rent Reminders — Jotemo Agent{% endblock %}
 {% block page_title %}Tenants &amp; Rent Reminders{% endblock %}
 {% block page_subtitle %}Track {{ current_month_label }} rent payments and send reminders only to unpaid tenants.{% endblock %}
 
 {% block content %}
+<!-- Live API Notification Banner -->
+<div id="notification-banner" class="hidden" role="status" aria-live="polite"></div>
+
 <!-- Metric Cards -->
 <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
   <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
@@ -32,13 +36,13 @@
       <h2 class="font-headline text-headline-sm text-forest-green">{{ current_month_label }} Rent Tracker</h2>
       <span class="font-label text-label-sm font-bold text-light-on-surface-variant tabular-nums">{{ total_tenants }} total tenants</span>
     </div>
-    <form method="post" action="{% url 'send_all_reminders' %}" onsubmit="return confirm('Send monthly rent reminder emails to all UNPAID active tenants? Paid tenants will be skipped automatically.');">
+    <div>
       {% csrf_token %}
-      <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
+      <button type="button" id="js-remind-all" data-url="{% url 'api_send_all_reminders' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-bright-red text-on-bright-red font-label text-label-lg font-bold shadow-sm hover:opacity-90">
         <i data-lucide="mail-check" class="w-4 h-4"></i>
         <span>Remind Unpaid Tenants ({{ unpaid_count }})</span>
       </button>
-    </form>
+    </div>
   </header>
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse">
@@ -83,13 +87,10 @@
                   </button>
                 </form>
                 {% if not row.is_paid and row.tenant.email %}
-                  <form method="post" action="{% url 'send_tenant_reminder' row.tenant.id %}">
-                    {% csrf_token %}
-                    <button type="submit" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-forest-green text-on-forest-green font-label text-label-sm font-bold hover:opacity-90">
-                      <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-                      <span>Remind</span>
-                    </button>
-                  </form>
+                  <button type="button" data-url="{% url 'api_send_tenant_reminder' row.tenant.id %}" class="js-remind-single inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-forest-green text-on-forest-green font-label text-label-sm font-bold hover:opacity-90">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Remind</span>
+                  </button>
                 {% endif %}
               </div>
             </td>
@@ -105,4 +106,5 @@
     </table>
   </div>
 </section>
+<script src="{% static 'js/notification.js' %}"></script>
 {% endblock %}
