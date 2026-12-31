@@ -144,20 +144,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Jotemo Agencies <info@jotemoagencies.co.ke>')
 
-# Brevo SMTP configuration (set BREVO_SMTP_USER & BREVO_SMTP_KEY in environment for live sending)
-BREVO_SMTP_USER = os.environ.get('BREVO_SMTP_USER', '')
-BREVO_SMTP_KEY = os.environ.get('BREVO_SMTP_KEY', '')
+# Brevo API & SMTP configuration (loaded from .env)
+BREVO_API_KEY = os.environ.get('BREVO_API_KEY', '')
+BREVO_SENDER_EMAIL = os.environ.get('BREVO_SENDER_EMAIL', 'info@jotemoagencies.co.ke')
+BREVO_SENDER_NAME = os.environ.get('BREVO_SENDER_NAME', 'Jotemo Agencies')
 
-if BREVO_SMTP_USER and BREVO_SMTP_KEY:
+if BREVO_API_KEY and BREVO_SENDER_EMAIL and BREVO_SENDER_NAME:
     MAILERS = {
         'default': {
             'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
             'OPTIONS': {
                 'host': 'smtp-relay.brevo.com',
                 'port': 465,
-                'use_ssl': True,
-                'username': BREVO_SMTP_USER,
-                'password': BREVO_SMTP_KEY,
+                'use_ssl': True
             },
         },
     }
