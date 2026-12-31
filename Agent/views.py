@@ -1,9 +1,14 @@
+import json
+import urllib.error
+import urllib.request
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.core.mail import send_mail
 from django.db.models import Q, Sum
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from django.utils import timezone
@@ -58,6 +63,34 @@ def _send_rent_due_email(tenant):
         f'Jotemo Agencies Ltd\n'
         f'Kenyatta Avenue, Naivasha Town'
     )
+    api_key = getattr(settings, 'BREVO_API_KEY', '')
+    if api_key:
+        payload = {
+            'sender': {
+                'name': getattr(settings, 'BREVO_SENDER_NAME', 'Jotemo Agencies'),
+                'email': getattr(settings, 'BREVO_SENDER_EMAIL', 'info@jotemoagencies.co.ke'),
+            },
+            'to': [{'email': tenant.email, 'name': tenant.full_name}],
+            'subject': subject,
+            'textContent': body,
+        }
+        req = urllib.request.Request(
+            'https://api.brevo.com/v3/smtp/email',
+            data=json.dumps(payload).encode('utf-8'),
+            headers={
+                'accept': 'application/json',
+                'content-type': 'application/json',
+                'api-key': api_key,
+            },
+            method='POST',
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return json.loads(resp.read().decode('utf-8') or '{}')
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode('utf-8', errors='replace')
+            raise RuntimeError(f'Brevo API error ({exc.code}): {detail}') from exc
+
     send_mail(
         subject=subject,
         message=body,
@@ -65,6 +98,78 @@ def _send_rent_due_email(tenant):
         recipient_list=[tenant.email],
         fail_silently=False,
     )
+    return {'status': 'sent_via_smtp'}
+
+
+def api_send_tenant_reminder(request, tenant_id):
+    if not (is_agent_user(request.user) or is_admin_user(request.user)):
+        return JsonResponse({'ok': False, 'error': 'Unauthorized'}, status=403)
+    if request.method != 'POST':
+        return JsonResponse({'ok': False, 'error': 'POST required'}, status=405)
+
+    tenant = get_object_or_404(Tenant, pk=tenant_id)
+    if not tenant.email:
+        return JsonResponse({
+            'ok': False,
+            'error': f'{tenant.full_name} does not have an email address on file.',
+        }, status=400)
+
+    try:
+        result = _send_rent_due_email(tenant)
+        return JsonResponse({
+            'ok': True,
+            'message': f'Reminder sent to {tenant.full_name} ({tenant.email}).',
+            'brevo': result,
+        })
+    except Exception as exc:
+        return JsonResponse({'ok': False, 'error': str(exc)}, status=502)
+
+
+def api_send_all_reminders(request):
+    if not (is_agent_user(request.user) or is_admin_user(request.user)):
+        return JsonResponse({'ok': False, 'error': 'Unauthorized'}, status=403)
+    if request.method != 'POST':
+        return JsonResponse({'ok': False, 'error': 'POST required'}, status=405)
+
+    current_month = timezone.now().date().replace(day=1)
+    paid_tenant_ids = set(
+        RentPayment.objects.filter(month=current_month, status='Paid').values_list('tenant_id', flat=True)
+    )
+    unpaid_tenants = (
+        Tenant.objects.select_related('property')
+        .filter(status='Active')
+        .exclude(id__in=paid_tenant_ids)
+    )
+
+    sent = 0
+    failed = 0
+    skipped_no_email = 0
+    errors = []
+
+    for tenant in unpaid_tenants:
+        if not tenant.email:
+            skipped_no_email += 1
+            continue
+        try:
+            _send_rent_due_email(tenant)
+            sent += 1
+        except Exception as exc:
+            failed += 1
+            errors.append(f'{tenant.full_name}: {exc}')
+
+    return JsonResponse({
+        'ok': failed == 0,
+        'sent': sent,
+        'failed': failed,
+        'skipped_paid': len(paid_tenant_ids),
+        'skipped_no_email': skipped_no_email,
+        'errors': errors,
+        'message': (
+            f'Sent {sent} reminder(s) for {current_month:%B %Y}. '
+            f'Skipped {len(paid_tenant_ids)} paid, {skipped_no_email} missing email.'
+            + (f' Failed: {failed}.' if failed else '')
+        ),
+    }, status=200 if failed == 0 else 207)
 
 
 def login_view(request):
