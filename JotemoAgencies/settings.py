@@ -36,8 +36,12 @@ SECRET_KEY = 'django-insecure--ja*$0n9%l-7rrq11+=900o2jv4jklfc8#6)s4bd5f4_!6v^c!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,jotemoagencies.onrender.com,comfort-seventy-lumping.ngrok-free.dev").split(",")
+    
+    if host.strip()
+]
 
 # Application definition
 
