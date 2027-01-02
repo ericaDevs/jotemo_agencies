@@ -161,36 +161,8 @@ npm install
 
 ### 4. Create the local environment file
 
-Create `.env` in the project root if you need to override the defaults:
+Create `.env` in the project root if you need to override the defaults.
 
-```dotenv
-SECRET_KEY=replace-with-a-long-random-secret
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
-CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
-
-# Optional: leave DATABASE_URL empty to use db.sqlite3
-DATABASE_URL=
-
-# Optional Brevo email settings
-BREVO_API_KEY=
-BREVO_SENDER_EMAIL=info@jotemoagencies.co.ke
-BREVO_SENDER_NAME=Jotemo Agencies
-DEFAULT_FROM_EMAIL=Jotemo Agencies <info@jotemoagencies.co.ke>
-
-# Optional Supabase storage settings
-SUPABASE_URL=
-SUPABASE_KEY=
-SUPABASE_BUCKET=property_images
-```
-
-Without `BREVO_API_KEY`, Django's console email backend is used locally.
-
-For a PostgreSQL deployment, set `DATABASE_URL`, for example:
-
-```dotenv
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE_NAME
-```
 
 ### 5. Apply database migrations
 
